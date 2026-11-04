@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qutblanish laboratoriyasi — λ/4 va λ/2 plastinkalar</title>
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--fg:#17202b;--mut:#5b6b7f;--line:#d3dbe5;--acc:#b9770e;--cy:#0b7fa6;--gr:#1a8f55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--panel:#161e2a;--fg:#e8eef6;--mut:#93a3b8;--line:#2b384b;--acc:#f5b942;--cy:#4cc9f0;--gr:#6ee7a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--panel:#161e2a;--fg:#e8eef6;--mut:#93a3b8;--line:#2b384b;--acc:#f5b942;--cy:#4cc9f0;--gr:#6ee7a0;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#070b12;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#view{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 10%,#24344f 0%,#0e1522 62%,#070b12 100%)}#view canvas{display:block}
+.gl{color:var(--fg);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#top{position:fixed;z-index:5;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+#top>*{pointer-events:auto;padding:6px 8px;display:flex;gap:6px;align-items:center}.brand small{color:var(--mut)}
+button{font:inherit;color:var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 11px;cursor:pointer;transition:.15s}
+button:hover{border-color:var(--cy)}button.on,button.pri{background:var(--cy);border-color:var(--cy);color:#fff}
+.chip{font:700 17px ui-monospace,Consolas,monospace;color:var(--gr);padding:0 8px}
+.pn{display:none;position:fixed;z-index:4;flex-direction:column;overflow:auto;padding:14px}.pn.open{display:flex}
+#dock{left:12px;top:calc(66px + env(safe-area-inset-top,0px));width:330px;bottom:calc(164px + env(safe-area-inset-bottom,0px))}
+#drawer{right:12px;top:calc(66px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100vw - 24px));transition:width .2s}#drawer.wide{width:min(940px,calc(100vw - 24px))}
+#xs{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;padding:8px 10px}
+#xs div{text-align:center;font-size:11px;color:var(--mut)}#xs canvas{width:118px;height:118px;display:block}
+h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 6px}
+.sl{display:grid;grid-template-columns:auto 1fr auto 46px;gap:6px;align-items:center;margin:10px 0}.sl label{grid-column:1/-1;font-weight:600}.sl input{width:100%;accent-color:var(--cy)}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.seg,.row{display:flex;gap:4px;align-items:center}.row{flex-wrap:wrap;gap:6px;margin:10px 0}
+.gauge{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0}.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .15s}
+.big{font:700 26px ui-monospace,Consolas,monospace;color:var(--gr)}.stt{font-weight:700;font-size:15px}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin-top:4px;color:var(--mut)}.kv b{color:var(--fg);font-variant-numeric:tabular-nums}
+.hint{margin-top:8px;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 20%,transparent);font-size:13px}.th{color:var(--mut);font-size:13px;margin-top:8px}
+.exp{display:block;width:100%;text-align:left;margin:6px 0}.exp small{display:block;color:var(--mut)}#tabs{display:flex;gap:4px;flex-wrap:wrap}.tp[hidden]{display:none}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:600}
+.tbs{display:flex;flex-wrap:wrap;gap:14px}.tbs>div{flex:1;min-width:250px}.tw{max-height:46vh;overflow:auto}tr.cur td{background:rgba(76,201,240,.12)}td.cur{background:rgba(76,201,240,.38)!important;font-weight:700}
+canvas#plot{width:100%;height:auto;display:block;margin-top:6px}label{cursor:pointer}
+@media(max-width:820px){#dock,#drawer,#drawer.wide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:62vh}#xs,.brand small{display:none}}
+</style></head><body><div id="view"></div>
+<div id="top"><div class="gl brand"><b>🔬 Qutblanish laboratoriyasi</b><small>λ/4 · λ/2 plastinkalar</small></div>
+<div class="gl" id="views"><button data-v="persp" class="on">Perspektiva</button><button data-v="yon">Yon</button><button data-v="yuqori">Yuqoridan</button><button data-v="nur">Nur bo’ylab</button></div>
+<div class="gl"><span class="chip" id="hq">J = 0 μA</span><button id="pause" title="To’xtatish">⏸</button><button id="fs" title="To’liq ekran">⤢</button><button id="bL">🎛 Boshqaruv</button><button id="bR">📊 Tajriba</button></div></div>
+<aside id="dock" class="pn gl"><h2>Boshqaruv</h2><div id="sl"></div>
+<div class="row">Plastinka: <div class="seg" id="wt"><button data-v="n">Yo’q</button><button data-v="q" class="on">λ/4</button><button data-v="h">λ/2</button></div></div>
+<div class="row"><label><input type="checkbox" id="real"> Real o’lchash (xatolik)</label></div><div id="info"></div></aside>
+<aside id="drawer" class="pn gl"><div class="row" style="margin-top:0;justify-content:space-between"><div id="tabs"><button data-t="e" class="on">Tajribalar</button><button data-t="j">Jadval</button><button data-t="g">Grafik</button><button data-t="n">Nazariya</button></div><button id="wide" title="Kengaytirish">⇔</button></div>
+<div class="tp" id="t-e"><div class="th" style="margin:0 0 6px">1) Tajribani tanlang — asboblar o’zi sozlanadi. 2) «Jadval» da ustunni avto-to’ldiring yoki α ni o’zingiz o’zgartirib «Yozib olish» ni bosing. 3) «Grafik» da natijani kitobdagi rasmlar bilan solishtiring.</div><div id="exps"></div></div>
+<div class="tp" id="t-j" hidden><div class="row" style="margin-top:0"><button class="pri" id="rec">● Yozib olish</button><button id="scan">⟳ Ustunni avto-to’ldirish</button><button id="all">⚡ Hammasi</button><button id="clr">Tozalash</button></div><div class="th" id="st">θ<sub>P</sub> = 0°; α ni −90°…90° da 10° qadam bilan o’zgartiring.</div><div id="tbs" class="tbs"></div></div>
+<div class="tp" id="t-g" hidden><div class="row" id="figs" style="margin-top:0"><button data-f="3">3-rasm</button><button data-f="4">4-rasm</button><button data-f="5">5-rasm</button></div><canvas id="plot" width="640" height="300"></canvas></div>
+<div class="tp" id="t-n" hidden><div class="th" style="margin:0">Δφ = −(2π/λ)(n<sub>o</sub> − n<sub>e</sub>)d. λ/4: Δφ = −(2m+1)π/2; λ/2: Δφ = −(2m+1)π.<br>γ = φ − θ<sub>P</sub> — E va optik o’q orasidagi burchak (kitobda α): a = A cos γ, b = A sin γ.<br>Umumiy: E<sub>x</sub>²/a² + E<sub>y</sub>²/b² − 2E<sub>x</sub>E<sub>y</sub>cosΔφ/(ab) = sin²Δφ.<br><b>λ/4:</b> E<sub>x</sub>²/a² + E<sub>y</sub>²/b² = 1 — γ = 45° da doira (a = b), boshqa γ da ellips.<br><b>λ/2:</b> E<sub>x</sub>/a + E<sub>y</sub>/b = 0 — chiziqli, tekislik 2γ ga buriladi.<br>Analizatordan keyin: λ/4: J = J<sub>0</sub>[cos²γ·cos²(α−φ) + sin²γ·sin²(α−φ)]; λ/2: J = J<sub>0</sub>cos²(α − 2φ + θ<sub>P</sub>); J<sub>0</sub> = 80 μA.<br>Model: optik o’q — tez o’q (n<sub>o</sub> &gt; n<sub>e</sub>, kitobdagi 1-hol); J ga ta’siri yo’q, faqat chap/o’ng yo’nalishi o’zgaradi.</div>
+<h2 style="margin-top:14px">Joriy holat uchun tekshiruv</h2><div class="th" id="chk" style="margin:0"></div></div></aside>
+<div id="xs" class="gl"><div><canvas width="236" height="236"></canvas>Polyarizatordan keyin</div><div><canvas width="236" height="236"></canvas>Plastinkadan keyin</div><div><canvas width="236" height="236"></canvas>Analizatordan keyin</div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const $=s=>document.querySelector(s),D=Math.PI/180,css=getComputedStyle(document.documentElement),V=n=>css.getPropertyValue(n).trim();
+const S={pol:0,wt:'q',phi:45,ana:0,pause:false},rows=[];let E,Iv=0,t=0;
+const C=(re,im=0)=>({re,im}),mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),wv=(e,th)=>e.re*Math.sin(th)+e.im*Math.cos(th);
+function jones(){const th=S.pol*D,ph=S.phi*D,y=Math.cos(th),z=Math.sin(th);if(S.wt==='n')return[C(y),C(z)];
+const d=S.wt==='q'?Math.PI/2:Math.PI,e=C(Math.cos(d),Math.sin(d)),c=Math.cos(ph),s=Math.sin(ph),f=y*c+z*s,sl=mul(C(-y*s+z*c),e);
+return[C(f*c-sl.re*s,-sl.im*s),C(f*s+sl.re*c,sl.im*c)]}
+function inten(E,a){a*=D;const re=E[0].re*Math.cos(a)+E[1].re*Math.sin(a),im=E[0].im*Math.cos(a)+E[1].im*Math.sin(a);return re*re+im*im}
+/* ===== 3D sahna ===== */
+const Y0=90,AMP=18,K=2*Math.PI/(578/6.56),OM=2*Math.PI*1.0,XL=-400,XF=-358,XP=-192,XW=10,XA=210,XD=248,MMX=350;
+const view=$('#view'),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(rd.domElement);
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(40,2,1,5000);cam.position.set(-170,290,760);
+const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(0,82,0);ctl.enableDamping=true;ctl.update();
+sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(200,500,400);sc.add(dl);
+const gr=new THREE.GridHelper(2600,52,0x2b3a55,0x1a2438);gr.position.y=-14;sc.add(gr);
+function fit(){const w=view.clientWidth,h=view.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(fit).observe(view);fit();
+const M=(c,o=1,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15,transparent:o<1,opacity:o,emissive:e||0});
+const mesh=(g,m,p,par)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);(par||sc).add(o);return o};
+const Bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d),Cy=(r,h,s=24)=>new THREE.CylinderGeometry(r,r,h,s);
+function lab(text,sz=1){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const tx=new THREE.CanvasTexture(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:true}));sp.scale.set(150*sz,37.5*sz,1);sp.renderOrder=9;
+sp.set=(s,c='#fff')=>{const g=cv.getContext('2d');g.clearRect(0,0,512,128);g.fillStyle=c;g.font='bold 38px system-ui';g.textAlign='center';s.split('\n').forEach((l,i,a)=>g.fillText(l,256,64+(i-(a.length-1)/2)*44+12));tx.needsUpdate=true};sp.set(text);return sp}
+function stand(x,y,h,z=0){mesh(Cy(4.5,h),M(0x666666),[x,y-h/2,z]);mesh(Bx(18,6,54),M(0x666666),[x,-5,z])}
+const pick=[];
+mesh(Bx(950,8,88),M(0xcfcfcf),[-60,-7,0]);[-23,23].forEach(z=>mesh(Bx(945,3,5),M(0x8c8c8c),[-55,-2,z]));
+/* lampa */
+const lamp=new THREE.Group();lamp.position.set(XL,Y0,0);sc.add(lamp);lamp.userData.f=1;pick.push(lamp);
+mesh(Bx(56,38,52),M(0x383838),[0,0,0],lamp);for(let z=-20;z<=21;z+=7)mesh(Bx(56,1.8,3.5),M(0x1c1c1c),[0,21,z],lamp);
+const gl=mesh(Cy(12,4),M(0xdbeaff,.3),[27,0,0],lamp);gl.rotation.z=Math.PI/2;mesh(new THREE.SphereGeometry(8,16,12),M(0xffa64d,1,0xff9930),[27,0,0],lamp);
+mesh(Bx(16,22,24),M(0x484848),[-36,0,0],lamp);stand(XL,Y0-18,74);
+const lL=lab('Galogen lampa\n6 V / 30 W',.8);lL.position.set(XL,Y0+55,0);sc.add(lL);
+const TRX=XL-82;mesh(Bx(48,36,40),M(0x303030),[TRX,Y0-24,0]);stand(TRX,55,60);const lT=lab('Transformator',.8);lT.position.set(TRX,Y0+10,0);sc.add(lT);
+[[0xff3333,6],[0x3366ff,-6]].forEach(([c,z])=>sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[TRX+24,Y0-7],[TRX+24,Y0+18],[XL-28,Y0+18],[XL-28,Y0]].map(p=>new THREE.Vector3(p[0],p[1],z))),30,1.3,6),M(c))));
+/* filtr */
+mesh(Bx(5,37,37),M(0xffe600,.55),[XF,Y0,0]);stand(XF,Y0-18,74);const lF=lab('Filtr',.8);lF.position.set(XF,Y0+36,0);sc.add(lF);
+const ax=mesh(Cy(.5,570),M(0xffe600,1,0x887700),[-75,Y0,0]);ax.rotation.z=Math.PI/2;
+/* disklar */
+function disc(x,col,axcol){const g=new THREE.Group();g.position.set(x,Y0,0);sc.add(g);g.userData.f=1;pick.push(g);
+const r=mesh(new THREE.TorusGeometry(30,2.8,12,48),M(0x2a2a2a),[0,0,0],g);r.rotation.y=Math.PI/2;
+for(let d=0;d<360;d+=10){const a=d*D,b=mesh(Bx(.9,d%30?2:4,.7),M(d%30?0x555555:0xffffff),[0,34*Math.cos(a),34*Math.sin(a)],g);b.rotation.x=a}
+const lens=mesh(Cy(25,6,40),M(col,.4),[0,0,0],g);lens.rotation.z=Math.PI/2;
+const rot=new THREE.Group();g.add(rot);mesh(Bx(2,16,6),M(0xffe600,1,0x665500),[0,43,0],rot);
+const axm=mesh(Cy(.9,52,8),M(axcol,1,axcol),[0,0,0],rot);
+stand(x,Y0-27,70);const l=lab('',.9);l.position.set(0,64,0);g.add(l);
+for(let d=0;d<360;d+=90){const a=d*D,s=lab(String(d),.28);s.position.set(0,42*Math.cos(a),42*Math.sin(a));if(d%180==0||d==90)g.add(s)}
+return{g,rot,lens,axm,l}}
+const dp=disc(XP,0x3a6bff,0xffe600),dw=disc(XW,0x4cc9f0,0xff2a2a),da=disc(XA,0x3a6bff,0x4cc9f0);
+/* detektor */
+const det=new THREE.Group();sc.add(det);det.userData.f=1;det.position.set(XD,Y0,0);pick.push(det);
+const sl2=mesh(Cy(12,50),M(0x454545),[XA+4+25-XD,0,0],det);sl2.rotation.z=Math.PI/2;stand(XD,Y0-11,84);const lD=lab('Fotoelement\n(Si detektor)',.8);lD.position.set(0,48,0);det.add(lD);
+[[0xff3333,6],[0x3366ff,-6]].forEach(([c,y])=>sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[XD+14,Y0+y],[XD+50,Y0+y-14],[MMX-45,Y0+y-14],[MMX-28,Y0+y]].map(p=>new THREE.Vector3(p[0],p[1],y>0?8:-8))),30,1.4,6),M(c))));
+/* multimetr */
+const mm=new THREE.Group();mm.position.set(MMX,Y0+2,0);sc.add(mm);mm.userData.f=1;pick.push(mm);
+mesh(Bx(52,64,16),M(0x1a2a70),[0,0,0],mm);const mcv=document.createElement('canvas');mcv.width=256;mcv.height=128;const mtx=new THREE.CanvasTexture(mcv);
+mesh(new THREE.PlaneGeometry(42,22),new THREE.MeshBasicMaterial({map:mtx}),[0,15,8.2],mm);const kn=mesh(Cy(7,3),M(0x8aa4e8),[0,-17,9],mm);kn.rotation.x=Math.PI/2;
+stand(MMX,Y0-30,64);const lM=lab('PeakTech 3340\nMultimetr',.8);lM.position.set(0,52,0);mm.add(lM);
+function mdraw(){const g=mcv.getContext('2d');g.fillStyle='#07140a';g.fillRect(0,0,256,128);g.fillStyle=Im>60?'#ffe600':'#2dff6a';g.font='bold 70px monospace';g.textAlign='center';g.fillText(Im.toFixed(1),128,80);g.font='24px monospace';g.fillText('μA  DC',128,115);mtx.needsUpdate=true}
+/* to'lqinlar */
+const dm=new THREE.Object3D();
+function Wave(x0,x1,r,ae,sr,hr,hl,both){const xs=[];for(let x=x0;x<=x1;x++)xs.push(x);
+const m=new THREE.InstancedMesh(new THREE.SphereGeometry(r,5,4),M(0xffe600,1,0x887700),xs.length),na=Math.ceil(xs.length/ae)*(both?2:1),
+a=new THREE.InstancedMesh(Cy(sr,1,6),M(0xcc1111),na),h=new THREE.InstancedMesh(new THREE.ConeGeometry(hr,1,8),M(0xcc1111),na);
+sc.add(m,a,h);[m,a,h].forEach(o=>o.frustumCulled=false);
+const put=(o,i,x,y,z,th,l)=>{dm.position.set(x,y,z);dm.rotation.set(th,0,0);dm.scale.set(1,l,1);dm.updateMatrix();o.setMatrixAt(i,dm.matrix)};
+return{upd(fn){let k=0;xs.forEach((x,i)=>{const[y,z]=fn(K*x-OM*t);dm.position.set(x,Y0+y,z);dm.rotation.set(0,0,0);dm.scale.set(1,1,1);dm.updateMatrix();m.setMatrixAt(i,dm.matrix);
+if(i%ae===0)(both?[1,-1]:[1]).forEach(s=>{const Y=y*s,Z=z*s,L=Math.hypot(Y,Z)||1e-3,uy=Y/L,uz=Z/L,th=Math.atan2(Z,Y),hh=Math.min(hl,L),sl=Math.max(L-hh,.01);
+put(a,k,x,Y0+uy*sl/2,uz*sl/2,th,sl);put(h,k,x,Y0+uy*(sl+hh/2),uz*(sl+hh/2),th,hh);k++})});
+m.instanceMatrix.needsUpdate=a.instanceMatrix.needsUpdate=h.instanceMatrix.needsUpdate=true}}}
+const nat=[...Array(8)].map(()=>Wave(-358,-190,.35,8,.2,.7,1.8,true)),lin=Wave(-192,8,.52,6,.275,.95,2.3,false),mod=Wave(21,204,.52,6,.275,.95,2.3,false),post=Wave(216,236,.52,6,.275,.95,2.3,false);
+const lbk=lab('',1.1);lbk.position.set((XW+XA)/2,Y0+98,0);sc.add(lbk);
+/* UI */
+let Im=0;const ui={},$$=q=>[...document.querySelectorAll(q)],ln=(c,a,b,col,w=1)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()};
+[['pol','Polyarizator θ_P'],['phi','Plastinka φ (optik o’q)'],['ana','Analizator α']].forEach(([k,l])=>{
+const d=document.createElement('div');d.className='sl';d.innerHTML=`<label>${l}</label><button>−1°</button><input type="range" min="-90" max="90" step="1"><button>+1°</button><output></output>`;
+const[b1,inp,b2,out]=[...d.children].slice(1);
+inp.oninput=()=>{S[k]=+inp.value;upd()};b1.onclick=()=>{S[k]=S[k]<=-90?89:S[k]-1;upd()};b2.onclick=()=>{S[k]=S[k]>=90?-89:S[k]+1;upd()};ui[k]={inp,out};$('#sl').appendChild(d)});
+$$('#wt button').forEach(b=>b.onclick=()=>{S.wt=b.dataset.v;upd()});$('#real').onchange=()=>upd();
+const dock=$('#dock'),dr=$('#drawer'),tog=(e,b)=>{e.classList.toggle('open');b.classList.toggle('on',e.classList.contains('open'))};
+$('#bL').onclick=()=>tog(dock,$('#bL'));$('#bR').onclick=()=>tog(dr,$('#bR'));$('#wide').onclick=()=>dr.classList.toggle('wide');if(innerWidth>=820)tog(dock,$('#bL'));
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tp').forEach(p=>p.hidden=p.id!=='t-'+b.dataset.t);drawPlot()});
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#pause').onclick=e=>{S.pause=!S.pause;e.currentTarget.textContent=S.pause?'▶':'⏸'};
+const wn=()=>({n:'—',q:'λ/4',h:'λ/2'})[S.wt];
+const AL=[...Array(19)].map((_,i)=>-90+10*i),PH=[0,30,45,60],DB={},C1=[['n',0],['q',0],['q',30],['q',45],['q',60]],C2=[['h',0],['h',30],['h',45],['h',60]];
+const key=(w,p,a)=>w+(w==='n'?'':p)+'|'+a,st=m=>$('#st').textContent=m,okc=()=>S.pol===0&&(S.wt==='n'||PH.includes(S.phi));
+const meas=()=>{const r=$('#real').checked;return Math.max(0,Iv*80*(r&&S.wt!=='n'?.96:1)+(r?(Math.random()+Math.random()+Math.random()-1.5)*1.2:0))};
+function chkTheory(){const g=(S.phi-S.pol)*D,ca=Math.cos((S.ana-S.phi)*D),sa=Math.sin((S.ana-S.phi)*D);
+const f1=S.wt==='n'?Math.cos((S.ana-S.pol)*D)**2:S.wt==='q'?Math.cos(g)**2*ca*ca+Math.sin(g)**2*sa*sa:Math.cos((S.ana-2*S.phi+S.pol)*D)**2;let r='—';
+if(S.wt!=='n'){const ph=S.phi*D,c=Math.cos(ph),s=Math.sin(ph),y0=Math.cos(S.pol*D),z0=Math.sin(S.pol*D),f=y0*c+z0*s,sl=-y0*s+z0*c,a=Math.abs(f),b=Math.abs(sl);
+if(a>1e-6&&b>1e-6){const dl=S.wt==='q'?Math.PI/2:Math.PI,ce=Math.sign(f*sl)*Math.cos(dl),sd=Math.sin(dl)**2;let m=0;
+for(let i=0;i<72;i++){const th=i*5*D,e0=wv(E[0],th),e1=wv(E[1],th),X=e0*c+e1*s,Y=-e0*s+e1*c;m=Math.max(m,Math.abs(X*X/a/a+Y*Y/b/b-2*X*Y*ce/a/b-sd))}r=m.toExponential(1)}else r='γ = 0° yoki 90° (chiziqli, tenglama aynigan)'}
+$('#chk').innerHTML=`Kitob formulasi: J = ${(f1*80).toFixed(2)} μA · Jones hisobi: ${(Iv*80).toFixed(2)} μA · farq ${Math.abs(f1-Iv).toExponential(1)}<br>Kitobdagi (2)-tenglama qoldig’i: ${r}`}
+function upd(){for(const k in ui){ui[k].inp.value=S[k];ui[k].out.textContent=S[k]+'°'}
+$$('#wt button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.wt));
+E=jones();Iv=inten(E,S.ana);Im=meas();
+dp.rot.rotation.x=S.pol*D;dw.rot.rotation.x=S.phi*D;da.rot.rotation.x=S.ana*D;
+dw.axm.visible=S.wt!=='n';dw.lens.material.color.set(S.wt==='h'?0x4cff7a:S.wt==='q'?0x4cc9f0:0x999999);
+dp.l.set('Polyarizator\nθ_P = '+S.pol+'°','#ffe600');dw.l.set((S.wt==='n'?'Plastinka yo’q':wn()+' plastinka\nφ = '+S.phi+'°'),'#4cf0ff');da.l.set('Analizator\nα = '+S.ana+'°','#4cc9f0');
+const ay=E[0].re**2+E[0].im**2,az=E[1].re**2+E[1].im**2,S0=ay+az,S1=ay-az,S2=2*(E[0].re*E[1].re+E[0].im*E[1].im),q=2*(E[0].re*E[1].im-E[0].im*E[1].re)/S0;
+const typ=Math.abs(q)<.03?'Chiziqli qutblanish':Math.abs(q)>.97?'Doiraviy qutblanish ◉':'Elliptik qutblanish',hand=Math.abs(q)<.03?'':q>0?' · chap':' · o’ng',psi=((.5*Math.atan2(S2,S1)/D)%180+180)%180;
+lbk.set(typ+hand,Math.abs(q)>.97?'#7dff9a':Math.abs(q)<.03?'#ffe600':'#4cf0ff');$('#hq').textContent='J = '+Im.toFixed(1)+' μA';
+const hint=Math.abs(q)<.5&&Math.abs(psi-90)<20?'<div class="hint">E tebranishi z o’q bo’ylab — yon ko’rinishda to’g’ri chiziq bo’lib ko’rinadi (amplituda nol emas). «Yuqoridan» yoki «Perspektiva» ni tanlang.</div>':'';
+$('#info').innerHTML=`<div class="stt">${typ}${hand}</div><div class="kv"><span>ψ</span><b>${psi.toFixed(1)}°</b><span>|E<sub>y</sub>|</span><b>${Math.sqrt(ay).toFixed(3)}</b><span>|E<sub>z</sub>|</span><b>${Math.sqrt(az).toFixed(3)}</b>${S.wt==='n'?'':'<span>γ = φ − θ<sub>P</sub></span><b>'+(S.phi-S.pol)+'°</b>'}</div><div class="gauge"><i style="width:${Math.min(100,Im/80*100)}%"></i></div><div class="big">${Im.toFixed(1)} μA</div>${hint}`;
+mdraw();chkTheory();render();drawPlot()}
+let tm;const put=()=>{DB[key(S.wt,S.phi,S.ana)]=Im},chk=()=>S.pol!==0?(st('Polyarizatorni θ_P = 0° ga qo’ying.'),0):!okc()?(st('Jadvalda bunday ustun yo’q: φ = 0°, 30°, 45° yoki 60° bo’lsin.'),0):1;
+$('#rec').onclick=()=>{if(!chk())return;if(S.ana%10)return st('α ni 10° ga karrali qiling.');put();st('Yozildi: α = '+S.ana+'°, J = '+Im.toFixed(1)+' μA');render();drawPlot()};
+$('#scan').onclick=()=>{if(!chk())return;clearInterval(tm);let a=-90;tm=setInterval(()=>{S.ana=a;upd();put();render();drawPlot();a+=10;if(a>90){clearInterval(tm);st('Ustun to’ldirildi.')}},90)};
+$('#all').onclick=()=>{clearInterval(tm);const sv={...S};[...C1,...C2].forEach(([w,p])=>AL.forEach(a=>{S.wt=w;S.phi=p;S.pol=0;S.ana=a;E=jones();Iv=inten(E,a);Im=meas();put()}));Object.assign(S,sv);upd();st('Barcha jadvallar to’ldirildi.')};
+$('#clr').onclick=()=>{clearInterval(tm);for(const k in DB)delete DB[k];render();drawPlot();st('')};
+function tbl(C){return`<table><thead><tr><th>α, grad</th>${C.map(([w,p])=>`<th>${w==='n'?'—':'φ = '+p+'°'}</th>`).join('')}</tr></thead><tbody>`+AL.map(a=>`<tr${a===S.ana?' class="cur"':''}><td><b>${a}</b></td>`+C.map(([w,p])=>{const v=DB[key(w,p,a)];return`<td${a===S.ana&&w===S.wt&&(w==='n'||p===S.phi)?' class="cur"':''}>${v==null?'':v.toFixed(1)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>'}
+function render(){$('#tbs').innerHTML=`<div><b>1-jadval</b> · λ/4 (— : plastinkasiz)<div class="tw">${tbl(C1)}</div></div><div><b>2-jadval</b> · λ/2<div class="tw">${tbl(C2)}</div></div>`}
+const gx=$('#plot').getContext('2d');let fig=3;
+const FG={3:[['n',0,'λ/4 plastinkasiz'],['q',0,'λ/4 plastinka bilan (φ = 0°)']],4:[0,30,45,60].map(p=>['q',p,'φ = '+p+'°']),5:[0,30,45].map(p=>['h',p,'φ = '+p+'°'])};
+$$('#figs button').forEach(b=>b.onclick=()=>{fig=+b.dataset.f;drawPlot()});
+function drawPlot(){const c=gx,W=640,L=50,R=16,T=50,B=260,X=a=>L+(W-L-R)*(a+90)/180,Y=i=>B-(B-T)*i/90,SC=[V('--fg'),'#e53935','#2e9e4f','#1e88e5'];c.clearRect(0,0,W,300);c.font='13px system-ui';
+$$('#figs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===fig));
+c.fillStyle=V('--mut');c.textAlign='right';for(let i=0;i<=80;i+=20){ln(c,[L,Y(i)],[W-R,Y(i)],V('--line'));c.fillText(i,L-6,Y(i)+4)}
+c.textAlign='center';for(let a=-90;a<=90;a+=30){ln(c,[X(a),T],[X(a),B],V('--line'));c.fillText(a,X(a),B+17)}
+c.fillText('α, grad',W-R-26,B+34);c.textAlign='left';c.fillText('J, μA',6,T-8);
+c.setLineDash([5,4]);c.beginPath();for(let a=-90;a<=90;a+=2){const p=[X(a),Y(inten(E,a)*80)];a>-90?c.lineTo(...p):c.moveTo(...p)}c.strokeStyle=V('--mut');c.lineWidth=1.4;c.stroke();c.setLineDash([]);
+c.fillText('- - - joriy sozlama (nazariya)',L,38);
+FG[fig].forEach(([w,p,l],j)=>{const col=SC[j],pts=AL.filter(a=>DB[key(w,p,a)]!=null).map(a=>[X(a),Y(DB[key(w,p,a)])]);
+c.strokeStyle=col;c.lineWidth=1.6;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();c.fillStyle=col;
+pts.forEach(q=>{c.beginPath();j%2?c.arc(q[0],q[1],3.6,0,7):c.rect(q[0]-3.3,q[1]-3.3,6.6,6.6);c.fill()});c.fillText((j%2?'● ':'■ ')+l,L+j*(fig===3?200:110),18)});
+ln(c,[X(S.ana),T],[X(S.ana),B],'#e55',1.2)}
+[['a) λ/4 plastinkasiz (3-rasm)','θ_P = 0°. Avto-to’ldiring: J ≈ 80·cos²α (Malus qonuni).',{pol:0,wt:'n',phi:45,ana:0},3],
+['b) λ/4, φ = 30° (4-rasm)','Ellips: J max ≈ 60 μA (α = 30°), min ≈ 20 μA (α = −60°).',{pol:0,wt:'q',phi:30,ana:0},4],
+['v) λ/4, φ = 45° (4-rasm)','Doiraviy nur: J ≈ 40 μA, α ga bog’liq emas.',{pol:0,wt:'q',phi:45,ana:0},4],
+['g) λ/2, φ = 30° (5-rasm)','Tekislik 2φ = 60° ga buriladi: max α = 60°, nol α = −30°.',{pol:0,wt:'h',phi:30,ana:0},5],
+['d) λ/2, φ = 45° (5-rasm)','Tekislik 90° ga buriladi: α = 90° da J max, α = 0° da nol.',{pol:0,wt:'h',phi:45,ana:90},5]].forEach(([a,b,s,f])=>{const x=document.createElement('button');x.className='exp';x.innerHTML=`${a}<small>${b}</small>`;x.onclick=()=>{clearInterval(tm);Object.assign(S,s);fig=f;upd()};$('#exps').appendChild(x)});
+/* kamera */
+const V3=THREE.Vector3,rc=new THREE.Raycaster(),mp=new THREE.Vector2();let dn,goal=null;
+const VW={persp:[[-170,290,760],[0,82,0]],yon:[[0,100,900],[0,82,0]],yuqori:[[0,1000,60],[0,82,0]],nur:[[-560,170,150],[60,90,0]]};
+$$('#views button').forEach(b=>b.onclick=()=>{$$('#views button').forEach(x=>x.classList.toggle('on',x===b));const[p,tg]=VW[b.dataset.v];goal={p:new V3(...p),t:new V3(...tg)}});
+const cvs=rd.domElement;cvs.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];goal=null});cvs.addEventListener('wheel',()=>goal=null,{passive:true});
+cvs.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return;const r=cvs.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam);
+const h=rc.intersectObjects(pick,true)[0];if(h){let o=h.object;while(o&&!o.userData.f)o=o.parent;if(o){const w=new V3();o.getWorldPosition(w);goal={p:null,t:w}}}});
+/* kesim paneli: nurga qarab turgan kuzatuvchi, y yuqoriga, z chapga */
+const XC=$$('#xs canvas');
+function ell(c,Ey,Ez,ax){const g=c.getContext('2d'),W=c.width,o=W/2,s=o*.8,P=(y,z)=>[o-z*s,o-y*s];g.clearRect(0,0,W,W);
+ln(g,[8,o],[W-8,o],V('--line'),1.5);ln(g,[o,8],[o,W-8],V('--line'),1.5);g.beginPath();g.arc(o,o,s,0,7);g.strokeStyle=V('--line');g.lineWidth=1.5;g.stroke();
+g.fillStyle=V('--mut');g.font='20px system-ui';g.fillText('y',o+6,22);g.fillText('z',10,o-8);
+if(ax!=null){const a=ax*D;ln(g,P(-Math.cos(a),-Math.sin(a)),P(Math.cos(a),Math.sin(a)),V('--cy'),4)}
+g.beginPath();for(let i=0;i<=72;i++){const th=i*5*D,p=P(wv(Ey,th),wv(Ez,th));i?g.lineTo(...p):g.moveTo(...p)}g.strokeStyle=V('--acc');g.lineWidth=4;g.stroke();
+const th=-OM*t,p=P(wv(Ey,th),wv(Ez,th));ln(g,[o,o],p,'#ff5252',3);g.fillStyle='#ff5252';g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill()}
+let last=performance.now();
+function frame(n){requestAnimationFrame(frame);if(!S.pause)t+=Math.min(.05,(n-last)/1000);last=n;
+const pk=S.pol*D,aa=S.ana*D,ca=Math.cos(aa),sa=Math.sin(aa),pc=C(E[0].re*ca+E[1].re*sa,E[0].im*ca+E[1].im*sa);
+nat.forEach((w,i)=>{const b=i*Math.PI/4;w.upd(th=>[AMP*Math.sin(th)*Math.cos(b),AMP*Math.sin(th)*Math.sin(b)])});
+lin.upd(th=>[AMP*Math.sin(th)*Math.cos(pk),AMP*Math.sin(th)*Math.sin(pk)]);
+mod.upd(th=>[AMP*wv(E[0],th),AMP*wv(E[1],th)]);
+post.upd(th=>{const w=AMP*wv(pc,th);return[w*ca,w*sa]});
+if(goal){ctl.target.lerp(goal.t,.09);if(goal.p)cam.position.lerp(goal.p,.09);if(ctl.target.distanceTo(goal.t)<.3&&(!goal.p||cam.position.distanceTo(goal.p)<.5))goal=null}
+ctl.update();rd.render(sc,cam);
+ell(XC[0],C(Math.cos(pk)),C(Math.sin(pk)),null);ell(XC[1],E[0],E[1],S.ana);ell(XC[2],C(pc.re*ca,pc.im*ca),C(pc.re*sa,pc.im*sa),null)}
+upd();requestAnimationFrame(frame);
+</script></body></html>
