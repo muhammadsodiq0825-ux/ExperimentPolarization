@@ -34,7 +34,12 @@ canvas#plot{width:100%;height:auto;display:block;margin-top:6px}label{cursor:poi
 .sl button.st{padding:1px 6px;min-height:26px;font-size:12px;line-height:1.2}.sl button.s10{opacity:.85}
 .labbox{background:color-mix(in srgb,var(--cy) 15%,transparent);border:1px solid var(--cy);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.labbox small{color:var(--mut)}.labbox .gauge{margin:6px 0 2px}
 .lset{margin-top:4px;padding:3px 10px;min-height:28px}.exp .pg{float:right;font-variant-numeric:tabular-nums;font-size:12px}
+.lval,.ci{font:inherit;color:var(--fg);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:0}
+.ci{width:100%;box-sizing:border-box;text-align:right;padding:2px 5px;border-color:transparent;background:transparent}.ci:focus,.lval:focus{outline:none;border-color:var(--cy)}
+td.cc{background:color-mix(in srgb,var(--cy) 10%,transparent)}th.cc{color:var(--cy)}
+.lex{margin:6px 0;line-height:1.5}.lbtn{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.lin{display:flex;gap:6px;margin-top:6px}.lval{flex:1}.lerr{color:#ff8a80;margin-top:6px}
 @media(max-width:820px),(max-height:520px){
+.lval,.ci{font-size:16px}
 .sl button.st{min-height:32px;min-width:44px}
 #top{left:8px;right:8px;top:calc(6px + env(safe-area-inset-top,0px));gap:6px}
 #top>.brand{display:none}#top>.rt{flex:1}.chip{margin-right:auto}.tx{display:none}
@@ -59,7 +64,7 @@ body.sheet #view{bottom:calc(44vh + 8px + env(safe-area-inset-bottom,0px))}
 <aside id="drawer" class="pn gl"><div class="row" style="margin-top:0;justify-content:space-between"><div id="tabs"><button data-t="e" class="on">Tajribalar</button><button data-t="j">Jadval</button><button data-t="g">Grafik</button><button data-t="n">Nazariya</button></div><button id="wide" title="Kengaytiriş">⇔</button></div>
 <div class="tp" id="t-e"><div class="th" style="margin:0 0 8px">Laboratoriya işi: θ<sub>P</sub> = 0° da avval plastinkasiz, keyin λ/4 va λ/2 plastinka bilan (har biri φ = 0°, 30°, 45°, 60° da) analizatorni α = −90° dan 90° gaçha 10° qadam bilan burib, fotoelement toki J ni yozib çiqiş kerak: jami 9 ta ustun, har birida 19 ta nuqta.</div>
 <div class="row"><button class="pri" id="lm">🧑‍🔬 Qölda bajariş</button><button id="la">⚡ Avto bajariş</button><button id="lx">■ Töxtatiş</button></div>
-<div class="th" style="margin:0 0 6px"><b>Qölda:</b> sariq tutqiçni suring (yoki ±1° / ±10° tugmalar) — J jadvalga özi yoziladi. <b>Avto:</b> dastur hamma qadamni özi bajaradi. Oxirida grafik avtomatik çiziladi.</div>
+<div class="th" style="margin:0 0 6px"><b>Qölda:</b> plastinka va analizatorni özingiz buring (sariq tutqiçni suring yoki ±1° / ±10° tugmalar), multimetrdagi J ni öqib jadvalga özingiz yozasiz. <b>Avto:</b> dastur har bir qadamni bajarib, nima qilganini tuşuntirib boradi — «Keyingi ▶» ni bosganingizda keyingisini bajaradi. Oxirida grafik avtomatik çiziladi.</div>
 <div id="lab" class="labbox" hidden></div>
 <div class="th" style="margin:10px 0 4px"><b>9 ta holat</b> (bosib sozlamani qöying; yonida yozilgan nuqtalar soni):</div><div id="exps"></div></div>
 <div class="tp" id="t-j" hidden><div class="row" style="margin-top:0"><button class="pri" id="rec">● Yozib oliş</button><button id="scan">⟳ Ustunni avto-töldiriş</button><button id="all">⚡ Hammasi</button><button id="clr">Tozalaş</button></div><div class="th" id="st">θ<sub>P</sub> = 0°; α ni −90°…90° da 10° qadam bilan özgartiring.</div><div id="tbs" class="tbs"></div></div>
@@ -111,20 +116,23 @@ const V2=a=>a.map(p=>new THREE.Vector2(p[0],p[1])),bk=M(0x1c1c1e);bk.side=THREE.
 const dk=mesh(new THREE.LatheGeometry(V2([[23,-4],[48,-4],[48,4],[23,4],[23,-4]]),64),bk,[0,0,0],g);dk.rotation.z=Math.PI/2;
 const bz=M(0x0b0b0d);bz.side=THREE.DoubleSide;const bzm=mesh(new THREE.LatheGeometry(V2([[17,-4.5],[24,-4.5],[24,4.5],[17,4.5],[17,-4.5]]),48),bz,[0,0,0],g);bzm.rotation.z=Math.PI/2;
 const lens=mesh(Cy(17.5,3,40),M(col,.4),[0,0,0],g);lens.rotation.z=Math.PI/2;
-/* şkala: qora disk ustiga çizilgan (haqiqiy asbobdagidek: 0, 30, 60, 90) */
-const cv=document.createElement('canvas');cv.width=cv.height=512;const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;let last=null;
-const dial=t=>{if(t===last)return;last=t;const c=cv.getContext('2d'),O=256,k=256/48;c.clearRect(0,0,512,512);c.strokeStyle=c.fillStyle='#f4f4f4';
-for(let a=-90;a<=90;a+=5){const b=a%30===0,m=a%10===0,r0=(b?30:m?34:36.5)*k,r1=41*k,sn=Math.sin(a*D),cs=Math.cos(a*D);c.lineWidth=b?3.4:2.2;c.beginPath();c.moveTo(O+r0*sn,O-r0*cs);c.lineTo(O+r1*sn,O-r1*cs);c.stroke()}
-c.lineWidth=4;c.beginPath();c.moveTo(O,O-30*k);c.lineTo(O,O-47*k);c.stroke();
+const mk=()=>{const cv=document.createElement('canvas');cv.width=cv.height=512;return{tx:new THREE.CanvasTexture(cv),c:cv.getContext('2d')}};
+const planes=(tx,off,po)=>{tx.anisotropy=8;const pm=new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:po});return[[-1,-Math.PI/2],[1,Math.PI/2]].map(([sg,ry])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(96,96),pm);p.position.set(sg*off,0,0);p.rotation.y=ry;return p})};
+const O=256,k=256/48;
+/* qözgalmas qism: tepadagi indeks çizig'i va yozuv */
+const f=mk();let last=null;const dial=t=>{if(t===last)return;last=t;const c=f.c;c.clearRect(0,0,512,512);c.strokeStyle=c.fillStyle='#f4f4f4';c.lineWidth=5;c.beginPath();c.moveTo(O,O-42*k);c.lineTo(O,O-47.8*k);c.stroke();c.font='bold 34px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(t,O,O+34*k);f.tx.needsUpdate=true};dial(t0);
+planes(f.tx,4.08,-2).forEach(p=>g.add(p));
+/* aylanuvchi qism: shkala (sariq tutqiç bilan birga buriladi), 0 çizig'i tutqiç tagida */
+const rs=mk(),c=rs.c;c.strokeStyle=c.fillStyle='#f4f4f4';
+for(let a=-90;a<=90;a+=5){const b=a%30===0,m=a%10===0,r0=(b?30:m?34:36.5)*k,r1=(a===0?47:41)*k,sn=Math.sin(a*D),cs=Math.cos(a*D);c.lineWidth=a===0?4.4:b?3.4:2.2;c.beginPath();c.moveTo(O+r0*sn,O-r0*cs);c.lineTo(O+r1*sn,O-r1*cs);c.stroke()}
 c.font='bold 26px system-ui';c.textAlign='center';c.textBaseline='middle';
-[-90,-60,-30,0,30,60,90].forEach(a=>{const r=27*k;c.save();c.translate(O+r*Math.sin(a*D),O-r*Math.cos(a*D));c.rotate(a*D);c.fillText(String(Math.abs(a)),0,0);c.restore()});
-c.font='bold 34px system-ui';c.fillText(t,O,O+34*k);tex.needsUpdate=true};dial(t0);
-const pm=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
-[[-1,-Math.PI/2],[1,Math.PI/2]].forEach(([sg,ry])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(96,96),pm);p.position.set(sg*4.08,0,0);p.rotation.y=ry;g.add(p)});
-/* aylanuvçi qism: sariq yassi tutqiç + optik o'q */
-const rot=new THREE.Group();g.add(rot);const hm=M(0xffd400,1,0x665500);
-mesh(Bx(1.8,44,11),hm,[-5,34,0],rot);const dot=mesh(Cy(2.4,.4,20),M(0xc9a400),[-6.05,38,0],rot);dot.rotation.z=Math.PI/2;
-const hit=mesh(Bx(8,48,24),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),[-5,34,0],rot);hit.userData.k=ky;HIT.push(hit);
+[-90,-60,-30,0,30,60,90].forEach(a=>{const rr=27*k;c.save();c.translate(O+rr*Math.sin(a*D),O-rr*Math.cos(a*D));c.rotate(a*D);c.fillText(String(Math.abs(a)),0,0);c.restore()});rs.tx.needsUpdate=true;
+const rot=new THREE.Group();g.add(rot);planes(rs.tx,4.14,-3).forEach(p=>rot.add(p));
+/* sariq tutqiç: shkaladan tashqarida (r > 45), halqa qirrasiga qisilgan */
+const hm=M(0xffd400,1,0x665500);
+mesh(Bx(1.8,17,11),hm,[-5,53.5,0],rot);mesh(Bx(10,5,11),hm,[0,47.5,0],rot);
+const dot=mesh(Cy(2.4,.4,20),M(0xc9a400),[-6.05,56,0],rot);dot.rotation.z=Math.PI/2;
+const hit=mesh(Bx(10,22,24),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),[-5,54,0],rot);hit.userData.k=ky;HIT.push(hit);
 const axm=mesh(Cy(.9,34,8),M(axcol,1,axcol),[0,0,0],rot);
 stand(x,Y0-40,57);const l=lab('',.9);l.position.set(0,82,0);g.add(l);
 return{g,rot,lens,axm,l,hm,dial}}
@@ -193,7 +201,7 @@ $('#rec').onclick=()=>{if(!chk())return;if(S.ana%10)return st('α ni 10° ga kar
 $('#scan').onclick=()=>{if(!chk())return;clearInterval(tm);let a=-90;tm=setInterval(()=>{S.ana=a;upd();put();render();drawPlot();a+=10;if(a>90){clearInterval(tm);st('Ustun töldirildi.')}},90)};
 $('#all').onclick=()=>{clearInterval(tm);const sv={...S};[...C1,...C2].forEach(([w,p])=>AL.forEach(a=>{S.wt=w;S.phi=p;S.pol=0;S.ana=a;E=jones();Iv=inten(E,a);Im=meas();put()}));Object.assign(S,sv);upd();st('Barça jadvallar töldirildi.')};
 $('#clr').onclick=()=>{clearInterval(tm);for(const k in DB)delete DB[k];render();drawPlot();st('')};
-function tbl(C){return`<table><thead><tr><th>α, grad</th>${C.map(([w,p])=>`<th>${w==='n'?'—':'φ = '+p+'°'}</th>`).join('')}</tr></thead><tbody>`+AL.map(a=>`<tr${a===S.ana?' class="cur"':''}><td><b>${a}</b></td>`+C.map(([w,p])=>{const v=DB[key(w,p,a)];return`<td${a===S.ana&&w===S.wt&&(w==='n'||p===S.phi)?' class="cur"':''}>${v==null?'':v.toFixed(1)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>'}
+function tbl(C){const cc=([w,p])=>w===S.wt&&(w==='n'||p===S.phi)?'cc':'';return`<table><thead><tr><th>α, grad</th>${C.map(c=>`<th class="${cc(c)}">${c[0]==='n'?'—':'φ = '+c[1]+'°'}</th>`).join('')}</tr></thead><tbody>`+AL.map(a=>`<tr${a===S.ana?' class="cur"':''}><td><b>${a}</b></td>`+C.map(c=>{const v=DB[key(c[0],c[1],a)];return`<td class="${a===S.ana&&cc(c)?'cur ':''}${cc(c)}"><input class="ci" data-k="${key(c[0],c[1],a)}" inputmode="decimal" value="${v==null?'':v.toFixed(1)}"></td>`}).join('')+'</tr>').join('')+'</tbody></table>'}
 function render(){exr();$('#tbs').innerHTML=`<div><b>1-jadval</b> · λ/4 (— : plastinkasiz)<div class="tw">${tbl(C1)}</div></div><div><b>2-jadval</b> · λ/2<div class="tw">${tbl(C2)}</div></div>`}
 const gx=$('#plot').getContext('2d');let fig=3;
 const FG={3:[['n',0,'λ/4 plastinkasiz'],['q',0,'λ/4 plastinka bilan (φ = 0°)']],4:[0,30,45,60].map(p=>['q',p,'φ = '+p+'°']),5:[0,30,45,60].map(p=>['h',p,'φ = '+p+'°'])};
@@ -210,29 +218,53 @@ c.strokeStyle=col;c.lineWidth=1.6;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(..
 pts.forEach(q=>{c.beginPath();j%2?c.arc(q[0],q[1],3.6,0,7):c.rect(q[0]-3.3,q[1]-3.3,6.6,6.6);c.fill()});c.fillText((j%2?'● ':'■ ')+l,L+j*(fig===3?200:110),18)});
 ln(c,[X(S.ana),T],[X(S.ana),B],'#e55',1.2)}
 /* ===== Laboratoriya işi ===== */
-const CND=[...C1,...C2],LAB={m:null,id:0,msg:''},cname=([w,p])=>w==='n'?'Plastinkasiz':(w==='q'?'λ/4':'λ/2')+' plastinka, φ = '+p+'°',
+const CND=[...C1,...C2],LAB={m:null,c:0,i:-1,exp:'',val:'',err:''},cname=([w,p])=>w==='n'?'Plastinkasiz':(w==='q'?'λ/4':'λ/2')+' plastinka, φ = '+p+'°',
 miss=c=>AL.filter(a=>DB[key(c[0],c[1],a)]==null),cfg=c=>S.pol===0&&S.wt===c[0]&&(c[0]==='n'||S.phi===c[1]),nxt=()=>CND.findIndex(c=>miss(c).length),
-sleep=ms=>new Promise(r=>setTimeout(r,ms)),TOT=CND.length*AL.length,doneN=()=>TOT-CND.reduce((q,c)=>q+miss(c).length,0);
+TOT=CND.length*AL.length,doneN=()=>TOT-CND.reduce((q,c)=>q+miss(c).length,0),cs2=d=>Math.pow(Math.cos(d*D),2),sn2=d=>Math.pow(Math.sin(d*D),2);
 const EXD={n:'Malus qonuni: J ≈ 80·cos²α (3-rasm).',q0:'γ = 0°, çiziqli nur: J ≈ 80·cos²α (3-rasm).',q30:'Ellips: Jmax ≈ 60 μA (α = 30°), Jmin ≈ 20 μA (α = −60°).',q45:'Doiraviy nur: J ≈ 40 μA, α ga boğliq emas.',q60:'Ellips: Jmax ≈ 60 μA (α = −30°), Jmin ≈ 20 μA (α = 60°).',
 h0:'Tekislik burilmaydi: J ≈ 80·cos²α.',h30:'Tekislik 2φ = 60° ga buriladi: max α = 60°, nol α = −30°.',h45:'Tekislik 90° ga buriladi: max α = 90°, nol α = 0°.',h60:'Tekislik 120° (≡ −60°) ga buriladi: max α = −60°, nol α = 30°.'};
+function showTab(t){if(!dr.classList.contains('open'))tog(dr,$('#bR'));$('#tabs button[data-t="'+t+'"]').click()}
 const EXS=CND.map(c=>{const x=document.createElement('button');x.className='exp';x.innerHTML=`${cname(c)} <span class="pg"></span><small>${EXD[c[0]+(c[0]==='n'?'':c[1])]}</small>`;
-x.onclick=()=>{if(LAB.m==='auto')labStop();S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=0;fig=c[0]==='n'||(c[0]==='q'&&!c[1])?3:c[0]==='q'?4:5;upd()};$('#exps').appendChild(x);return x.querySelector('.pg')});
+x.onclick=()=>{if(LAB.m==='auto')labStop();S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=0;fig=c[0]==='n'||(c[0]==='q'&&!c[1])?3:c[0]==='q'?4:5;upd();showTab('j');const tb=$('#tbs').children[c[0]==='h'?1:0];if(tb)tb.scrollIntoView({block:'nearest'})};$('#exps').appendChild(x);return x.querySelector('.pg')});
 function exr(){CND.forEach((c,i)=>{const n=AL.length-miss(c).length,e=EXS[i];e.textContent=n+'/'+AL.length+(n===AL.length?' ✓':'');e.style.color=n===AL.length?'var(--gr)':'var(--mut)'})}
+/* --- tuşuntirishlar (Avto rejim) --- */
+function setupText(c){const[w,p]=c;let t='<b>Sozlash.</b> Polyarizator θ<sub>P</sub> = 0° ga qöyildi: nur y öqi böylab çiziqli qutblangan. ';
+if(w==='n')t+='Plastinka nur yölidan olib qöyildi («Yöq»): nur bevosita analizatorga tuşadi. Endi analizator burçagi α ni −90° dan 90° gaça 10° qadam bilan buramiz va har bir burçakda multimetrdagi J ni jadvalga yozamiz. Malus qonuni: J = J₀·cos²(α − θ<sub>P</sub>), J₀ = 80 μA.';
+else if(w==='q')t+=`Nur yölida λ/4 plastinka qöyildi, uning optik öqi φ = ${p}° ga burildi (sariq tutqiçni suring). Plastinka öqi bilan polyarizator orasidagi burçak γ = φ − θ<sub>P</sub> = ${p}°. `+(p===0?'γ = 0°: plastinka nurning çiziqli qutblanishini özgartirmaydi.':p===45?'γ = 45°: çiqishda doiraviy qutblanish — J analizator burçagiga boğliq bölmaydi.':'0° < γ < 90°: çiqishda elliptik qutblanish; ellipsning öqlaridan biri plastinka öqi böylab yönalgan.');
+else t+=`Nur yölida λ/2 plastinka qöyildi, öqi φ = ${p}° ga burildi. λ/2 plastinka qutblanish tekisligini öz öqiga nisbatan aks ettiradi: nur çiziqli qoladi, lekin tekislik ${p?'2φ = '+2*p+'° ga buriladi.':'burilmaydi (φ = 0°).'}`;
+return t+'<br>Analizator α = −90° dan boşlanadi.'}
+function valText(c,a){const[w,p]=c;let v,f,n='';
+if(w==='n'){v=80*cs2(a);f=`J = 80·cos²(${a}°)`;if(cs2(a)>.995)n='Analizator öqi nurning tebranish tekisligiga parallel: J maksimal.';else if(cs2(a)<.005)n='Analizator öqi tebranish tekisligiga perpendikulyar: J ≈ 0 (kesişgan holat).'}
+else if(w==='q'){v=80*(cs2(p)*cs2(a-p)+sn2(p)*sn2(a-p));f=`J = 80·[cos²${p}°·cos²(${a-p}°) + sin²${p}°·sin²(${a-p}°)]`;if(p===45)n='Doiraviy nur: J burçakka boğliq emas.';else if(a===p)n=`Analizator ellipsning bir öqi böylab: ${p<45?'J maksimal':'J minimal'}.`;else if(Math.abs(a-p)===90)n=`Analizator ellipsning ikkinçi öqi böylab: ${p<45?'J minimal':'J maksimal'}.`}
+else{const d=a-2*p;v=80*cs2(d);f=`J = 80·cos²(${a}° − ${2*p}°)`;if(cs2(d)>.995)n='Analizator öqi burilgan tekislikka parallel: J maksimal.';else if(cs2(d)<.005)n='Analizator öqi burilgan tekislikka perpendikulyar: J ≈ 0.'}
+return `<b>α = ${a}°</b> ga qöydik. ${f} = ${v.toFixed(1)} μA.<br>Multimetr körsatdi: <b>J = ${Im.toFixed(1)} μA</b> — jadvalga yozildi.`+(n?'<br><i>'+n+'</i>':'')}
+function colSummary(c){const vs=AL.map(a=>[a,DB[key(c[0],c[1],a)]]).filter(x=>x[1]!=null),mx=vs.reduce((q,x)=>x[1]>q[1]?x:q),mn=vs.reduce((q,x)=>x[1]<q[1]?x:q);return `<br><b>Ustun tayyor.</b> Jmax = ${mx[1].toFixed(1)} μA (α = ${mx[0]}°), Jmin = ${mn[1].toFixed(1)} μA (α = ${mn[0]}°).`}
+function autoStep(){if(LAB.c>=9)return;const c=CND[LAB.c];
+if(LAB.i<0){S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=-90;upd();LAB.exp=setupText(c);LAB.i=0;return}
+const a=AL[LAB.i];S.ana=a;upd();DB[key(c[0],c[1],a)]=Im;render();drawPlot();LAB.exp=valText(c,a)+(LAB.i===AL.length-1?colSummary(c):'');
+LAB.i++;if(LAB.i>=AL.length){LAB.c++;LAB.i=-1}}
 function labRender(){const b=$('#lab'),l=$('#ll');if(!LAB.m){b.hidden=l.hidden=true;return}let h;
-if(LAB.m==='auto')h=LAB.msg;else{const i=nxt();if(i<0)return;const c=CND[i];h=`<b>${i+1}/9 · ${cname(c)}</b><br>`+(cfg(c)?`Analizatorni <b>α = ${miss(c)[0]}°</b> ga qöying (hozir ${S.ana}°). J özi yoziladi.`:`Sozlang: θ<sub>P</sub> = 0°, ${c[0]==='n'?'plastinka «Yöq»':cname(c)}. <button class="lset">Avto-sozlaş</button>`)}
+if(LAB.m==='auto'){const e=LAB.c>=9;h=(e?'<b>Barça 9 ta tajriba tayyor ✓</b>':`<b>Tajriba ${LAB.c+1}/9 · ${cname(CND[LAB.c])}</b>`)+`<div class="lex">${LAB.exp}</div><small>`+(e?'Natijalarni grafikda körish mumkin.':LAB.i<0?'Keyingi qadam: sozlamani qöyish (polyarizator, plastinka, φ).':`Keyingi qadam: analizatorni α = ${AL[LAB.i]}° ga qöyib, J ni yozish (${LAB.i+1}/${AL.length}).`)+`</small><div class="lbtn"><button class="lnext pri">${e?'Grafikka ötish':'Keyingi ▶'}</button>`+(e?'':'<button class="lcol">Ustunni tugatiş ⏩</button><button class="lall">Hammasini ⏩</button>')+'</div>'}
+else{const i=nxt();if(i<0)return;const c=CND[i];h=`<b>${i+1}/9 · ${cname(c)}</b><br>`+(cfg(c)?`Analizatorni <b>α = ${miss(c)[0]}°</b> ga qöying (hozir ${S.ana}°). Multimetrdagi J ni öqib, jadvalga yozing:<div class="lin"><input class="lval" inputmode="decimal" placeholder="J, μA" value="${LAB.val}"><button class="lsub pri">Yozish</button></div>`:`Sozlang: θ<sub>P</sub> = 0°, ${c[0]==='n'?'plastinka «Yöq»':cname(c)}. <button class="lset">Avto-sozlash</button>`)+(LAB.err?`<div class="lerr">${LAB.err}</div>`:'')}
 b.innerHTML=l.innerHTML=h+`<div class="gauge"><i style="width:${doneN()/TOT*100}%"></i></div><small>Yozildi: ${doneN()}/${TOT}</small>`;b.hidden=l.hidden=false}
-let ht=0;function labHook(){clearTimeout(ht);if(LAB.m==='man')ht=setTimeout(labTry,280)}
-function labTry(){if(LAB.m!=='man')return;const c=CND.find(cfg);if(!c||miss(c)[0]!==S.ana)return;DB[key(c[0],c[1],S.ana)]=Im;render();labRender();drawPlot();if(nxt()<0)labDone()}
-function labStop(){LAB.id++;LAB.m=null;clearTimeout(ht)}
-function showGraph(){if(!dr.classList.contains('open'))tog(dr,$('#bR'));$('#tabs button[data-t="g"]').click()}
-function labDone(){labStop();st('Laboratoriya işi tugadi: barça ustunlar töldirildi.');fig=3;labRender();showGraph()}
-async function labAuto(){labStop();const id=LAB.id;LAB.m='auto';for(const k in DB)delete DB[k];
-for(let i=0;i<CND.length;i++){const c=CND[i],hd=`<b>${i+1}/9 · ${cname(c)}</b><br>`;if(LAB.id!==id)return;S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=-90;LAB.msg=hd+'Sozlanmoqda…';upd();await sleep(450);
-for(const a of AL){if(LAB.id!==id)return;S.ana=a;upd();DB[key(c[0],c[1],a)]=Im;LAB.msg=hd+`α = ${a}° → J = ${Im.toFixed(1)} μA`;render();labRender();drawPlot();await sleep(90)}}
-if(LAB.id===id)labDone()}
-$('#lm').onclick=()=>{labStop();for(const k in DB)delete DB[k];S.pol=0;S.wt='n';S.ana=0;upd();LAB.m='man';if(!dock.classList.contains('open'))tog(dock,$('#bL'));labRender()};
-$('#la').onclick=labAuto;$('#lx').onclick=()=>{labStop();st('Töxtatildi.');labRender()};
-document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('.lset')){const i=nxt();if(i<0)return;const c=CND[i];S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];upd()}});
+function labHook(){LAB.err=''}
+function labSubmit(box){const i=nxt();if(i<0||!box)return;const c=CND[i],v=parseFloat(String(box.querySelector('.lval').value).replace(',','.')),t=miss(c)[0];
+if(!isFinite(v))LAB.err='Raqam kiriting (masalan, 40.0).';else if(!cfg(c))LAB.err='Avval sozlamani qöying.';else if(S.ana!==t)LAB.err=`Analizator hozir ${S.ana}°, kerak: ${t}°.`;else if(Math.abs(v-Im)>.25)LAB.err='Bu qiymat multimetr körsatkichiga mos kelmayapti — qayta öqing.';
+else{DB[key(c[0],c[1],t)]=v;LAB.val='';LAB.err='';render();drawPlot();if(nxt()<0){labDone();return}}labRender()}
+function labStop(){LAB.m=null}
+function labDone(){labStop();st('Laboratoriya işi tugadi: barça ustunlar töldirildi.');fig=3;labRender();showTab('g')}
+$('#lm').onclick=()=>{labStop();for(const k in DB)delete DB[k];LAB.val=LAB.err='';S.pol=0;S.wt='n';S.ana=0;upd();LAB.m='man';if(!dock.classList.contains('open'))tog(dock,$('#bL'));labRender()};
+$('#la').onclick=()=>{labStop();for(const k in DB)delete DB[k];LAB.m='auto';LAB.c=0;LAB.i=-1;LAB.exp='Tajriba boşlandi. «Keyingi ▶» ni bosing: dastur har bir qadamni bajarib, nima qilganini tuşuntirib boradi.';S.pol=0;S.wt='n';S.ana=0;upd();labRender()};
+$('#lx').onclick=()=>{labStop();st('Töxtatildi.');labRender()};
+$('#tbs').addEventListener('change',e=>{const t=e.target;if(!t.classList.contains('ci'))return;const v=parseFloat(t.value.replace(',','.'));if(isFinite(v))DB[t.dataset.k]=v;else delete DB[t.dataset.k];exr();drawPlot();labRender();if(LAB.m==='man'&&nxt()<0)labDone()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b)return;const L=b.classList;
+if(L.contains('lset')){const i=nxt();if(i<0)return;const c=CND[i];S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];upd()}
+else if(L.contains('lsub'))labSubmit(b.closest('.labbox'));
+else if(L.contains('lnext')){if(LAB.c>=9)labDone();else{autoStep();labRender()}}
+else if(L.contains('lcol')){const q=LAB.c;do autoStep();while(LAB.c===q&&LAB.c<9);labRender()}
+else if(L.contains('lall')){while(LAB.c<9)autoStep();labRender()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('lval'))labSubmit(e.target.closest('.labbox'))});
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('lval'))LAB.val=e.target.value.replace(/[^0-9.,-]/g,'')});
 /* kamera */
 const V3=THREE.Vector3,rc=new THREE.Raycaster(),mp=new THREE.Vector2();let dn,goal=null;
 const cvs=rd.domElement;cvs.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];goal=null});cvs.addEventListener('wheel',()=>goal=null,{passive:true});
