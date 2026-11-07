@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Qutblanish laboratoriyasi — λ/4 va λ/2 plastinkalar</title>
+<meta name="theme-color" content="#070b12">
+<title>Qutblaniş laboratoriyasi — λ/4 va λ/2 plastinkalar</title>
 <style>
 :root{--bg:#eef2f6;--panel:#fff;--fg:#17202b;--mut:#5b6b7f;--line:#d3dbe5;--acc:#b9770e;--cy:#0b7fa6;--gr:#1a8f55;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--panel:#161e2a;--fg:#e8eef6;--mut:#93a3b8;--line:#2b384b;--acc:#f5b942;--cy:#4cc9f0;--gr:#6ee7a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0f141b;--panel:#161e2a;--fg:#e8eef6;--mut:#93a3b8;--line:#2b384b;--acc:#f5b942;--cy:#4cc9f0;--gr:#6ee7a0;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden;background:#070b12;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:#070b12;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #view{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 10%,#24344f 0%,#0e1522 62%,#070b12 100%)}#view canvas{display:block}
 .gl{color:var(--fg);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 #top{position:fixed;z-index:5;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
 #top>*{pointer-events:auto;padding:6px 8px;display:flex;gap:6px;align-items:center}.brand small{color:var(--mut)}
-button{font:inherit;color:var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 11px;cursor:pointer;transition:.15s}
+[hidden]{display:none!important}button{touch-action:manipulation;font:inherit;color:var(--fg);background:color-mix(in srgb,var(--bg) 70%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 11px;cursor:pointer;transition:.15s}
 button:hover{border-color:var(--cy)}button.on,button.pri{background:var(--cy);border-color:var(--cy);color:#fff}
 .chip{font:700 17px ui-monospace,Consolas,monospace;color:var(--gr);padding:0 8px}
 .pn{display:none;position:fixed;z-index:4;flex-direction:column;overflow:auto;padding:14px}.pn.open{display:flex}
@@ -30,20 +31,41 @@ h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}th,td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:600}
 .tbs{display:flex;flex-wrap:wrap;gap:14px}.tbs>div{flex:1;min-width:250px}.tw{max-height:46vh;overflow:auto}tr.cur td{background:rgba(76,201,240,.12)}td.cur{background:rgba(76,201,240,.38)!important;font-weight:700}
 canvas#plot{width:100%;height:auto;display:block;margin-top:6px}label{cursor:pointer}
-@media(max-width:820px){#dock,#drawer,#drawer.wide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-height:62vh}#xs,.brand small{display:none}}
+.sl button.st{padding:1px 6px;min-height:26px;font-size:12px;line-height:1.2}.sl button.s10{opacity:.85}
+.labbox{background:color-mix(in srgb,var(--cy) 15%,transparent);border:1px solid var(--cy);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.labbox small{color:var(--mut)}.labbox .gauge{margin:6px 0 2px}
+.lset{margin-top:4px;padding:3px 10px;min-height:28px}.exp .pg{float:right;font-variant-numeric:tabular-nums;font-size:12px}
+@media(max-width:820px),(max-height:520px){
+.sl button.st{min-height:32px;min-width:44px}
+#top{left:8px;right:8px;top:calc(6px + env(safe-area-inset-top,0px));gap:6px}
+#top>.brand{display:none}#top>.rt{flex:1}.chip{margin-right:auto}.tx{display:none}
+button{min-height:40px;min-width:40px;padding:6px 12px}.sl{margin:6px 0}.sl input{height:30px}
+.pn{padding:10px}#wide,.big{display:none}.tw{max-height:none}.exp{padding:10px}}
+@media(max-width:820px) and (orientation:portrait){
+#view{top:calc(150px + env(safe-area-inset-top,0px))}
+#dock,#drawer,#drawer.wide{left:8px;right:8px;width:auto;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:44vh;max-height:none}
+body.sheet #view{bottom:calc(44vh + 8px + env(safe-area-inset-bottom,0px))}
+#xs{display:flex;bottom:auto;top:calc(54px + env(safe-area-inset-top,0px));gap:4px;padding:5px 6px;max-width:calc(100vw - 16px)}
+#xs canvas{width:min(30vw,96px);height:min(30vw,96px)}#xs div{font-size:10px;line-height:1.2}}
+@media(max-height:520px) and (orientation:landscape){
+#dock{left:8px;top:calc(54px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(300px,42vw)}
+#drawer,#drawer.wide{right:8px;top:calc(54px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));width:min(400px,46vw)}
+#xs{display:none}}
 </style></head><body><div id="view"></div>
-<div id="top"><div class="gl brand"><b>🔬 Qutblanish laboratoriyasi</b><small>λ/4 · λ/2 plastinkalar</small></div>
-<div class="gl" id="views"><button data-v="persp" class="on">Perspektiva</button><button data-v="yon">Yon</button><button data-v="yuqori">Yuqoridan</button><button data-v="nur">Nur bo’ylab</button></div>
-<div class="gl"><span class="chip" id="hq">J = 0 μA</span><button id="pause" title="To’xtatish">⏸</button><button id="fs" title="To’liq ekran">⤢</button><button id="bL">🎛 Boshqaruv</button><button id="bR">📊 Tajriba</button></div></div>
-<aside id="dock" class="pn gl"><h2>Boshqaruv</h2><div id="sl"></div>
-<div class="row">Plastinka: <div class="seg" id="wt"><button data-v="n">Yo’q</button><button data-v="q" class="on">λ/4</button><button data-v="h">λ/2</button></div></div>
-<div class="row"><label><input type="checkbox" id="real"> Real o’lchash (xatolik)</label></div><div id="info"></div></aside>
-<aside id="drawer" class="pn gl"><div class="row" style="margin-top:0;justify-content:space-between"><div id="tabs"><button data-t="e" class="on">Tajribalar</button><button data-t="j">Jadval</button><button data-t="g">Grafik</button><button data-t="n">Nazariya</button></div><button id="wide" title="Kengaytirish">⇔</button></div>
-<div class="tp" id="t-e"><div class="th" style="margin:0 0 6px">1) Tajribani tanlang — asboblar o’zi sozlanadi. 2) «Jadval» da ustunni avto-to’ldiring yoki α ni o’zingiz o’zgartirib «Yozib olish» ni bosing. 3) «Grafik» da natijani kitobdagi rasmlar bilan solishtiring.</div><div id="exps"></div></div>
-<div class="tp" id="t-j" hidden><div class="row" style="margin-top:0"><button class="pri" id="rec">● Yozib olish</button><button id="scan">⟳ Ustunni avto-to’ldirish</button><button id="all">⚡ Hammasi</button><button id="clr">Tozalash</button></div><div class="th" id="st">θ<sub>P</sub> = 0°; α ni −90°…90° da 10° qadam bilan o’zgartiring.</div><div id="tbs" class="tbs"></div></div>
+<div id="top"><div class="gl brand"><b>🔬 Qutblaniş laboratoriyasi</b><small>λ/4 · λ/2 plastinkalar</small></div>
+<div class="gl rt"><span class="chip" id="hq">J = 0 μA</span><button id="pause" title="Töxtatiş">⏸</button><button id="fs" title="Töliq ekran">⤢</button><button id="bL">🎛<span class="tx"> Boşqaruv</span></button><button id="bR">📊<span class="tx"> Tajriba</span></button></div></div>
+<aside id="dock" class="pn gl"><h2>Boşqaruv</h2><div id="ll" class="labbox" hidden></div><div id="sl"></div>
+<div class="row">Plastinka: <div class="seg" id="wt"><button data-v="n">Yöq</button><button data-v="q" class="on">λ/4</button><button data-v="h">λ/2</button></div></div>
+<div class="row"><label><input type="checkbox" id="real"> Real ölçaş (xatolik)</label></div><div id="info"></div></aside>
+<aside id="drawer" class="pn gl"><div class="row" style="margin-top:0;justify-content:space-between"><div id="tabs"><button data-t="e" class="on">Tajribalar</button><button data-t="j">Jadval</button><button data-t="g">Grafik</button><button data-t="n">Nazariya</button></div><button id="wide" title="Kengaytiriş">⇔</button></div>
+<div class="tp" id="t-e"><div class="th" style="margin:0 0 8px">Laboratoriya işi: θ<sub>P</sub> = 0° da avval plastinkasiz, keyin λ/4 va λ/2 plastinka bilan (har biri φ = 0°, 30°, 45°, 60° da) analizatorni α = −90° dan 90° gaçha 10° qadam bilan burib, fotoelement toki J ni yozib çiqiş kerak: jami 9 ta ustun, har birida 19 ta nuqta.</div>
+<div class="row"><button class="pri" id="lm">🧑‍🔬 Qölda bajariş</button><button id="la">⚡ Avto bajariş</button><button id="lx">■ Töxtatiş</button></div>
+<div class="th" style="margin:0 0 6px"><b>Qölda:</b> sariq tutqiçni suring (yoki ±1° / ±10° tugmalar) — J jadvalga özi yoziladi. <b>Avto:</b> dastur hamma qadamni özi bajaradi. Oxirida grafik avtomatik çiziladi.</div>
+<div id="lab" class="labbox" hidden></div>
+<div class="th" style="margin:10px 0 4px"><b>9 ta holat</b> (bosib sozlamani qöying; yonida yozilgan nuqtalar soni):</div><div id="exps"></div></div>
+<div class="tp" id="t-j" hidden><div class="row" style="margin-top:0"><button class="pri" id="rec">● Yozib oliş</button><button id="scan">⟳ Ustunni avto-töldiriş</button><button id="all">⚡ Hammasi</button><button id="clr">Tozalaş</button></div><div class="th" id="st">θ<sub>P</sub> = 0°; α ni −90°…90° da 10° qadam bilan özgartiring.</div><div id="tbs" class="tbs"></div></div>
 <div class="tp" id="t-g" hidden><div class="row" id="figs" style="margin-top:0"><button data-f="3">3-rasm</button><button data-f="4">4-rasm</button><button data-f="5">5-rasm</button></div><canvas id="plot" width="640" height="300"></canvas></div>
-<div class="tp" id="t-n" hidden><div class="th" style="margin:0">Δφ = −(2π/λ)(n<sub>o</sub> − n<sub>e</sub>)d. λ/4: Δφ = −(2m+1)π/2; λ/2: Δφ = −(2m+1)π.<br>γ = φ − θ<sub>P</sub> — E va optik o’q orasidagi burchak (kitobda α): a = A cos γ, b = A sin γ.<br>Umumiy: E<sub>x</sub>²/a² + E<sub>y</sub>²/b² − 2E<sub>x</sub>E<sub>y</sub>cosΔφ/(ab) = sin²Δφ.<br><b>λ/4:</b> E<sub>x</sub>²/a² + E<sub>y</sub>²/b² = 1 — γ = 45° da doira (a = b), boshqa γ da ellips.<br><b>λ/2:</b> E<sub>x</sub>/a + E<sub>y</sub>/b = 0 — chiziqli, tekislik 2γ ga buriladi.<br>Analizatordan keyin: λ/4: J = J<sub>0</sub>[cos²γ·cos²(α−φ) + sin²γ·sin²(α−φ)]; λ/2: J = J<sub>0</sub>cos²(α − 2φ + θ<sub>P</sub>); J<sub>0</sub> = 80 μA.<br>Model: optik o’q — tez o’q (n<sub>o</sub> &gt; n<sub>e</sub>, kitobdagi 1-hol); J ga ta’siri yo’q, faqat chap/o’ng yo’nalishi o’zgaradi.</div>
-<h2 style="margin-top:14px">Joriy holat uchun tekshiruv</h2><div class="th" id="chk" style="margin:0"></div></div></aside>
+<div class="tp" id="t-n" hidden><div class="th" style="margin:0">Δφ = −(2π/λ)(n<sub>o</sub> − n<sub>e</sub>)d. λ/4: Δφ = −(2m+1)π/2; λ/2: Δφ = −(2m+1)π.<br>γ = φ − θ<sub>P</sub> — E va optik öq orasidagi burçak (kitobda α): a = A cos γ, b = A sin γ.<br>Umumiy: E<sub>x</sub>²/a² + E<sub>y</sub>²/b² − 2E<sub>x</sub>E<sub>y</sub>cosΔφ/(ab) = sin²Δφ.<br><b>λ/4:</b> E<sub>x</sub>²/a² + E<sub>y</sub>²/b² = 1 — γ = 45° da doira (a = b), boşqa γ da ellips.<br><b>λ/2:</b> E<sub>x</sub>/a + E<sub>y</sub>/b = 0 — çiziqli, tekislik 2γ ga buriladi.<br>Analizatordan keyin: λ/4: J = J<sub>0</sub>[cos²γ·cos²(α−φ) + sin²γ·sin²(α−φ)]; λ/2: J = J<sub>0</sub>cos²(α − 2φ + θ<sub>P</sub>); J<sub>0</sub> = 80 μA.<br>Model: optik öq — tez öq (n<sub>o</sub> &gt; n<sub>e</sub>, kitobdagi 1-hol); J ga ta’siri yöq, faqat çap/öng yönalişi özgaradi.</div>
+<h2 style="margin-top:14px">Joriy holat uçun tekşiruv</h2><div class="th" id="chk" style="margin:0"></div></div></aside>
 <div id="xs" class="gl"><div><canvas width="236" height="236"></canvas>Polyarizatordan keyin</div><div><canvas width="236" height="236"></canvas>Plastinkadan keyin</div><div><canvas width="236" height="236"></canvas>Analizatordan keyin</div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -59,18 +81,18 @@ function inten(E,a){a*=D;const re=E[0].re*Math.cos(a)+E[1].re*Math.sin(a),im=E[0
 const Y0=90,AMP=18,K=2*Math.PI/(578/6.56),OM=2*Math.PI*1.0,XL=-400,XF=-358,XP=-192,XW=10,XA=210,XD=248,MMX=350;
 const view=$('#view'),rd=new THREE.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));view.appendChild(rd.domElement);
 const sc=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(40,2,1,5000);cam.position.set(-170,290,760);
-const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(0,82,0);ctl.enableDamping=true;ctl.update();
+const cam=new THREE.PerspectiveCamera(40,2,1,5000);cam.position.set(-170,290,760);if(innerWidth/innerHeight<1)cam.position.set(-204,348,912);
+const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(0,82,0);ctl.enableDamping=true;ctl.minDistance=150;ctl.maxDistance=2500;ctl.maxPolarAngle=Math.PI*.495;rd.domElement.style.touchAction='none';ctl.update();
 sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(200,500,400);sc.add(dl);
 const gr=new THREE.GridHelper(2600,52,0x2b3a55,0x1a2438);gr.position.y=-14;sc.add(gr);
-function fit(){const w=view.clientWidth,h=view.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}new ResizeObserver(fit).observe(view);fit();
+function fit(){const w=view.clientWidth,h=view.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.zoom=Math.min(1,Math.max(.5,w/h));cam.updateProjectionMatrix()}new ResizeObserver(fit).observe(view);fit();
 const M=(c,o=1,e)=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.15,transparent:o<1,opacity:o,emissive:e||0});
 const mesh=(g,m,p,par)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);(par||sc).add(o);return o};
 const Bx=(w,h,d)=>new THREE.BoxGeometry(w,h,d),Cy=(r,h,s=24)=>new THREE.CylinderGeometry(r,r,h,s);
 function lab(text,sz=1){const cv=document.createElement('canvas');cv.width=512;cv.height=128;const tx=new THREE.CanvasTexture(cv),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:true}));sp.scale.set(150*sz,37.5*sz,1);sp.renderOrder=9;
-sp.set=(s,c='#fff')=>{const g=cv.getContext('2d');g.clearRect(0,0,512,128);g.fillStyle=c;g.font='bold 38px system-ui';g.textAlign='center';s.split('\n').forEach((l,i,a)=>g.fillText(l,256,64+(i-(a.length-1)/2)*44+12));tx.needsUpdate=true};sp.set(text);return sp}
+sp.set=(s,c='#fff')=>{const g=cv.getContext('2d');g.clearRect(0,0,512,128);g.fillStyle=c;g.textAlign='left';const fn=b=>(b?'bold 26px':'bold 38px')+' system-ui';s.split('\n').forEach((l,i,a)=>{const y=64+(i-(a.length-1)/2)*44+12,ps=l.split(/(_[A-Za-z0-9]+)/).filter(Boolean).map(p=>{const b=p[0]==='_'&&p.length>1,t=b?p.slice(1):p;g.font=fn(b);return[t,b,g.measureText(t).width]});let x=256-ps.reduce((q,p)=>q+p[2],0)/2;ps.forEach(([t,b,w])=>{g.font=fn(b);g.fillText(t,x,y+(b?9:0));x+=w})});tx.needsUpdate=true};sp.set(text);return sp}
 function stand(x,y,h,z=0){mesh(Cy(4.5,h),M(0x666666),[x,y-h/2,z]);mesh(Bx(18,6,54),M(0x666666),[x,-5,z])}
-const pick=[];
+const pick=[],HIT=[];
 mesh(Bx(950,8,88),M(0xcfcfcf),[-60,-7,0]);[-23,23].forEach(z=>mesh(Bx(945,3,5),M(0x8c8c8c),[-55,-2,z]));
 /* lampa */
 const lamp=new THREE.Group();lamp.position.set(XL,Y0,0);sc.add(lamp);lamp.userData.f=1;pick.push(lamp);
@@ -84,19 +106,32 @@ const TRX=XL-82;mesh(Bx(48,36,40),M(0x303030),[TRX,Y0-24,0]);stand(TRX,55,60);co
 mesh(Bx(5,37,37),M(0xffe600,.55),[XF,Y0,0]);stand(XF,Y0-18,74);const lF=lab('Filtr',.8);lF.position.set(XF,Y0+36,0);sc.add(lF);
 const ax=mesh(Cy(.5,570),M(0xffe600,1,0x887700),[-75,Y0,0]);ax.rotation.z=Math.PI/2;
 /* disklar */
-function disc(x,col,axcol){const g=new THREE.Group();g.position.set(x,Y0,0);sc.add(g);g.userData.f=1;pick.push(g);
-const r=mesh(new THREE.TorusGeometry(30,2.8,12,48),M(0x2a2a2a),[0,0,0],g);r.rotation.y=Math.PI/2;
-for(let d=0;d<360;d+=10){const a=d*D,b=mesh(Bx(.9,d%30?2:4,.7),M(d%30?0x555555:0xffffff),[0,34*Math.cos(a),34*Math.sin(a)],g);b.rotation.x=a}
-const lens=mesh(Cy(25,6,40),M(col,.4),[0,0,0],g);lens.rotation.z=Math.PI/2;
-const rot=new THREE.Group();g.add(rot);mesh(Bx(2,16,6),M(0xffe600,1,0x665500),[0,43,0],rot);
-const axm=mesh(Cy(.9,52,8),M(axcol,1,axcol),[0,0,0],rot);
-stand(x,Y0-27,70);const l=lab('',.9);l.position.set(0,64,0);g.add(l);
-for(let d=0;d<360;d+=90){const a=d*D,s=lab(String(d),.28);s.position.set(0,42*Math.cos(a),42*Math.sin(a));if(d%180==0||d==90)g.add(s)}
-return{g,rot,lens,axm,l}}
-const dp=disc(XP,0x3a6bff,0xffe600),dw=disc(XW,0x4cc9f0,0xff2a2a),da=disc(XA,0x3a6bff,0x4cc9f0);
+function disc(x,col,axcol,ky,t0){const g=new THREE.Group();g.position.set(x,Y0,0);sc.add(g);g.userData.f=1;pick.push(g);
+const V2=a=>a.map(p=>new THREE.Vector2(p[0],p[1])),bk=M(0x1c1c1e);bk.side=THREE.DoubleSide;
+const dk=mesh(new THREE.LatheGeometry(V2([[23,-4],[48,-4],[48,4],[23,4],[23,-4]]),64),bk,[0,0,0],g);dk.rotation.z=Math.PI/2;
+const bz=M(0x0b0b0d);bz.side=THREE.DoubleSide;const bzm=mesh(new THREE.LatheGeometry(V2([[17,-4.5],[24,-4.5],[24,4.5],[17,4.5],[17,-4.5]]),48),bz,[0,0,0],g);bzm.rotation.z=Math.PI/2;
+const lens=mesh(Cy(17.5,3,40),M(col,.4),[0,0,0],g);lens.rotation.z=Math.PI/2;
+/* şkala: qora disk ustiga çizilgan (haqiqiy asbobdagidek: 0, 30, 60, 90) */
+const cv=document.createElement('canvas');cv.width=cv.height=512;const tex=new THREE.CanvasTexture(cv);tex.anisotropy=8;let last=null;
+const dial=t=>{if(t===last)return;last=t;const c=cv.getContext('2d'),O=256,k=256/48;c.clearRect(0,0,512,512);c.strokeStyle=c.fillStyle='#f4f4f4';
+for(let a=-90;a<=90;a+=5){const b=a%30===0,m=a%10===0,r0=(b?30:m?34:36.5)*k,r1=41*k,sn=Math.sin(a*D),cs=Math.cos(a*D);c.lineWidth=b?3.4:2.2;c.beginPath();c.moveTo(O+r0*sn,O-r0*cs);c.lineTo(O+r1*sn,O-r1*cs);c.stroke()}
+c.lineWidth=4;c.beginPath();c.moveTo(O,O-30*k);c.lineTo(O,O-47*k);c.stroke();
+c.font='bold 26px system-ui';c.textAlign='center';c.textBaseline='middle';
+[-90,-60,-30,0,30,60,90].forEach(a=>{const r=27*k;c.save();c.translate(O+r*Math.sin(a*D),O-r*Math.cos(a*D));c.rotate(a*D);c.fillText(String(Math.abs(a)),0,0);c.restore()});
+c.font='bold 34px system-ui';c.fillText(t,O,O+34*k);tex.needsUpdate=true};dial(t0);
+const pm=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+[[-1,-Math.PI/2],[1,Math.PI/2]].forEach(([sg,ry])=>{const p=new THREE.Mesh(new THREE.PlaneGeometry(96,96),pm);p.position.set(sg*4.08,0,0);p.rotation.y=ry;g.add(p)});
+/* aylanuvçi qism: sariq yassi tutqiç + optik o'q */
+const rot=new THREE.Group();g.add(rot);const hm=M(0xffd400,1,0x665500);
+mesh(Bx(1.8,44,11),hm,[-5,34,0],rot);const dot=mesh(Cy(2.4,.4,20),M(0xc9a400),[-6.05,38,0],rot);dot.rotation.z=Math.PI/2;
+const hit=mesh(Bx(8,48,24),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}),[-5,34,0],rot);hit.userData.k=ky;HIT.push(hit);
+const axm=mesh(Cy(.9,34,8),M(axcol,1,axcol),[0,0,0],rot);
+stand(x,Y0-40,57);const l=lab('',.9);l.position.set(0,82,0);g.add(l);
+return{g,rot,lens,axm,l,hm,dial}}
+const dp=disc(XP,0x3a6bff,0xffe600,'pol','P'),dw=disc(XW,0x4cc9f0,0xff2a2a,'phi','λ/4'),da=disc(XA,0x3a6bff,0x4cc9f0,'ana','A');
 /* detektor */
 const det=new THREE.Group();sc.add(det);det.userData.f=1;det.position.set(XD,Y0,0);pick.push(det);
-const sl2=mesh(Cy(12,50),M(0x454545),[XA+4+25-XD,0,0],det);sl2.rotation.z=Math.PI/2;stand(XD,Y0-11,84);const lD=lab('Fotoelement\n(Si detektor)',.8);lD.position.set(0,48,0);det.add(lD);
+const sl2=mesh(Cy(12,50),M(0x454545),[XA+4+25-XD,0,0],det);sl2.rotation.z=Math.PI/2;stand(XD,Y0-11,84);const lD=lab('Fotoelement\n(Si detektor)',.8);lD.position.set(0,112,0);det.add(lD);
 [[0xff3333,6],[0x3366ff,-6]].forEach(([c,y])=>sc.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[XD+14,Y0+y],[XD+50,Y0+y-14],[MMX-45,Y0+y-14],[MMX-28,Y0+y]].map(p=>new THREE.Vector3(p[0],p[1],y>0?8:-8))),30,1.4,6),M(c))));
 /* multimetr */
 const mm=new THREE.Group();mm.position.set(MMX,Y0+2,0);sc.add(mm);mm.userData.f=1;pick.push(mm);
@@ -116,50 +151,52 @@ if(i%ae===0)(both?[1,-1]:[1]).forEach(s=>{const Y=y*s,Z=z*s,L=Math.hypot(Y,Z)||1
 put(a,k,x,Y0+uy*sl/2,uz*sl/2,th,sl);put(h,k,x,Y0+uy*(sl+hh/2),uz*(sl+hh/2),th,hh);k++})});
 m.instanceMatrix.needsUpdate=a.instanceMatrix.needsUpdate=h.instanceMatrix.needsUpdate=true}}}
 const nat=[...Array(8)].map(()=>Wave(-358,-190,.35,8,.2,.7,1.8,true)),lin=Wave(-192,8,.52,6,.275,.95,2.3,false),mod=Wave(21,204,.52,6,.275,.95,2.3,false),post=Wave(216,236,.52,6,.275,.95,2.3,false);
-const lbk=lab('',1.1);lbk.position.set((XW+XA)/2,Y0+98,0);sc.add(lbk);
+const lbk=lab('',1.1);lbk.position.set((XW+XA)/2-10,Y0+118,0);sc.add(lbk);
 /* UI */
 let Im=0;const ui={},$$=q=>[...document.querySelectorAll(q)],ln=(c,a,b,col,w=1)=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke()};
-[['pol','Polyarizator θ_P'],['phi','Plastinka φ (optik o’q)'],['ana','Analizator α']].forEach(([k,l])=>{
-const d=document.createElement('div');d.className='sl';d.innerHTML=`<label>${l}</label><button>−1°</button><input type="range" min="-90" max="90" step="1"><button>+1°</button><output></output>`;
-const[b1,inp,b2,out]=[...d.children].slice(1);
-inp.oninput=()=>{S[k]=+inp.value;upd()};b1.onclick=()=>{S[k]=S[k]<=-90?89:S[k]-1;upd()};b2.onclick=()=>{S[k]=S[k]>=90?-89:S[k]+1;upd()};ui[k]={inp,out};$('#sl').appendChild(d)});
+const wr=v=>{while(v>90)v-=180;while(v<-90)v+=180;return v};
+[['pol','Polyarizator θ<sub>P</sub>'],['phi','Plastinka φ (optik öq)'],['ana','Analizator α']].forEach(([k,l])=>{
+const d=document.createElement('div');d.className='sl';d.innerHTML=`<label>${l}</label><button class="st">−1°</button><input type="range" min="-90" max="90" step="1"><button class="st">+1°</button><o></o><button class="st s10">−10°</button><span></span><button class="st s10">+10°</button>`;
+const[b1,inp,b2,out]=[...d.children].slice(1),[m10,,p10]=[...d.children].slice(5);
+inp.oninput=()=>{S[k]=+inp.value;upd()};b1.onclick=()=>{S[k]=wr(S[k]-1);upd()};b2.onclick=()=>{S[k]=wr(S[k]+1);upd()};m10.onclick=()=>{S[k]=wr(S[k]-10);upd()};p10.onclick=()=>{S[k]=wr(S[k]+10);upd()};ui[k]={inp,out};$('#sl').appendChild(d)});
 $$('#wt button').forEach(b=>b.onclick=()=>{S.wt=b.dataset.v;upd()});$('#real').onchange=()=>upd();
-const dock=$('#dock'),dr=$('#drawer'),tog=(e,b)=>{e.classList.toggle('open');b.classList.toggle('on',e.classList.contains('open'))};
-$('#bL').onclick=()=>tog(dock,$('#bL'));$('#bR').onclick=()=>tog(dr,$('#bR'));$('#wide').onclick=()=>dr.classList.toggle('wide');if(innerWidth>=820)tog(dock,$('#bL'));
+const dock=$('#dock'),dr=$('#drawer'),pm=matchMedia('(max-width:820px) and (orientation:portrait)'),tog=(e,b)=>{if(pm.matches&&!e.classList.contains('open')){[[dock,'#bL'],[dr,'#bR']].forEach(([o,id])=>{o.classList.remove('open');$(id).classList.remove('on')})}
+e.classList.toggle('open');b.classList.toggle('on',e.classList.contains('open'));document.body.classList.toggle('sheet',dock.classList.contains('open')||dr.classList.contains('open'))};
+$('#bL').onclick=()=>tog(dock,$('#bL'));$('#bR').onclick=()=>tog(dr,$('#bR'));$('#wide').onclick=()=>dr.classList.toggle('wide');if(innerWidth>=820&&innerHeight>=520)tog(dock,$('#bL'));
 $$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tp').forEach(p=>p.hidden=p.id!=='t-'+b.dataset.t);drawPlot()});
-$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+if(!document.documentElement.requestFullscreen)$('#fs').hidden=true;$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 $('#pause').onclick=e=>{S.pause=!S.pause;e.currentTarget.textContent=S.pause?'▶':'⏸'};
 const wn=()=>({n:'—',q:'λ/4',h:'λ/2'})[S.wt];
 const AL=[...Array(19)].map((_,i)=>-90+10*i),PH=[0,30,45,60],DB={},C1=[['n',0],['q',0],['q',30],['q',45],['q',60]],C2=[['h',0],['h',30],['h',45],['h',60]];
-const key=(w,p,a)=>w+(w==='n'?'':p)+'|'+a,st=m=>$('#st').textContent=m,okc=()=>S.pol===0&&(S.wt==='n'||PH.includes(S.phi));
+const key=(w,p,a)=>w+(w==='n'?'':p)+'|'+a,st=m=>$('#st').innerHTML=m,okc=()=>S.pol===0&&(S.wt==='n'||PH.includes(S.phi));
 const meas=()=>{const r=$('#real').checked;return Math.max(0,Iv*80*(r&&S.wt!=='n'?.96:1)+(r?(Math.random()+Math.random()+Math.random()-1.5)*1.2:0))};
 function chkTheory(){const g=(S.phi-S.pol)*D,ca=Math.cos((S.ana-S.phi)*D),sa=Math.sin((S.ana-S.phi)*D);
 const f1=S.wt==='n'?Math.cos((S.ana-S.pol)*D)**2:S.wt==='q'?Math.cos(g)**2*ca*ca+Math.sin(g)**2*sa*sa:Math.cos((S.ana-2*S.phi+S.pol)*D)**2;let r='—';
 if(S.wt!=='n'){const ph=S.phi*D,c=Math.cos(ph),s=Math.sin(ph),y0=Math.cos(S.pol*D),z0=Math.sin(S.pol*D),f=y0*c+z0*s,sl=-y0*s+z0*c,a=Math.abs(f),b=Math.abs(sl);
 if(a>1e-6&&b>1e-6){const dl=S.wt==='q'?Math.PI/2:Math.PI,ce=Math.sign(f*sl)*Math.cos(dl),sd=Math.sin(dl)**2;let m=0;
-for(let i=0;i<72;i++){const th=i*5*D,e0=wv(E[0],th),e1=wv(E[1],th),X=e0*c+e1*s,Y=-e0*s+e1*c;m=Math.max(m,Math.abs(X*X/a/a+Y*Y/b/b-2*X*Y*ce/a/b-sd))}r=m.toExponential(1)}else r='γ = 0° yoki 90° (chiziqli, tenglama aynigan)'}
-$('#chk').innerHTML=`Kitob formulasi: J = ${(f1*80).toFixed(2)} μA · Jones hisobi: ${(Iv*80).toFixed(2)} μA · farq ${Math.abs(f1-Iv).toExponential(1)}<br>Kitobdagi (2)-tenglama qoldig’i: ${r}`}
+for(let i=0;i<72;i++){const th=i*5*D,e0=wv(E[0],th),e1=wv(E[1],th),X=e0*c+e1*s,Y=-e0*s+e1*c;m=Math.max(m,Math.abs(X*X/a/a+Y*Y/b/b-2*X*Y*ce/a/b-sd))}r=m.toExponential(1)}else r='γ = 0° yoki 90° (çiziqli, tenglama aynigan)'}
+$('#chk').innerHTML=`Kitob formulasi: J = ${(f1*80).toFixed(2)} μA · Jones hisobi: ${(Iv*80).toFixed(2)} μA · farq ${Math.abs(f1-Iv).toExponential(1)}<br>Kitobdagi (2)-tenglama qoldiği: ${r}`}
 function upd(){for(const k in ui){ui[k].inp.value=S[k];ui[k].out.textContent=S[k]+'°'}
 $$('#wt button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.wt));
-E=jones();Iv=inten(E,S.ana);Im=meas();
+E=jones();Iv=inten(E,S.ana);Im=meas();labHook();
 dp.rot.rotation.x=S.pol*D;dw.rot.rotation.x=S.phi*D;da.rot.rotation.x=S.ana*D;
-dw.axm.visible=S.wt!=='n';dw.lens.material.color.set(S.wt==='h'?0x4cff7a:S.wt==='q'?0x4cc9f0:0x999999);
-dp.l.set('Polyarizator\nθ_P = '+S.pol+'°','#ffe600');dw.l.set((S.wt==='n'?'Plastinka yo’q':wn()+' plastinka\nφ = '+S.phi+'°'),'#4cf0ff');da.l.set('Analizator\nα = '+S.ana+'°','#4cc9f0');
+dw.axm.visible=S.wt!=='n';dw.dial(S.wt==='q'?'λ/4':S.wt==='h'?'λ/2':'');dw.lens.material.color.set(S.wt==='h'?0x4cff7a:S.wt==='q'?0x4cc9f0:0x999999);
+dp.l.set('Polyarizator\nθ_P = '+S.pol+'°','#ffe600');dw.l.set((S.wt==='n'?'Plastinka yöq':wn()+' plastinka\nφ = '+S.phi+'°'),'#4cf0ff');da.l.set('Analizator\nα = '+S.ana+'°','#4cc9f0');
 const ay=E[0].re**2+E[0].im**2,az=E[1].re**2+E[1].im**2,S0=ay+az,S1=ay-az,S2=2*(E[0].re*E[1].re+E[0].im*E[1].im),q=2*(E[0].re*E[1].im-E[0].im*E[1].re)/S0;
-const typ=Math.abs(q)<.03?'Chiziqli qutblanish':Math.abs(q)>.97?'Doiraviy qutblanish ◉':'Elliptik qutblanish',hand=Math.abs(q)<.03?'':q>0?' · chap':' · o’ng',psi=((.5*Math.atan2(S2,S1)/D)%180+180)%180;
+const typ=Math.abs(q)<.03?'Çiziqli qutblaniş':Math.abs(q)>.97?'Doiraviy qutblaniş ◉':'Elliptik qutblaniş',hand=Math.abs(q)<.03?'':q>0?' · çap':' · öng',psi=((.5*Math.atan2(S2,S1)/D)%180+180)%180;
 lbk.set(typ+hand,Math.abs(q)>.97?'#7dff9a':Math.abs(q)<.03?'#ffe600':'#4cf0ff');$('#hq').textContent='J = '+Im.toFixed(1)+' μA';
-const hint=Math.abs(q)<.5&&Math.abs(psi-90)<20?'<div class="hint">E tebranishi z o’q bo’ylab — yon ko’rinishda to’g’ri chiziq bo’lib ko’rinadi (amplituda nol emas). «Yuqoridan» yoki «Perspektiva» ni tanlang.</div>':'';
+const hint=Math.abs(q)<.5&&Math.abs(psi-90)<20?'<div class="hint">E tebranişi z öq böylab — yon körinişda töğri çiziq bölib körinadi (amplituda nol emas). Kamerani barmoq (siçqonça) bilan aylantirib köring.</div>':'';
 $('#info').innerHTML=`<div class="stt">${typ}${hand}</div><div class="kv"><span>ψ</span><b>${psi.toFixed(1)}°</b><span>|E<sub>y</sub>|</span><b>${Math.sqrt(ay).toFixed(3)}</b><span>|E<sub>z</sub>|</span><b>${Math.sqrt(az).toFixed(3)}</b>${S.wt==='n'?'':'<span>γ = φ − θ<sub>P</sub></span><b>'+(S.phi-S.pol)+'°</b>'}</div><div class="gauge"><i style="width:${Math.min(100,Im/80*100)}%"></i></div><div class="big">${Im.toFixed(1)} μA</div>${hint}`;
-mdraw();chkTheory();render();drawPlot()}
-let tm;const put=()=>{DB[key(S.wt,S.phi,S.ana)]=Im},chk=()=>S.pol!==0?(st('Polyarizatorni θ_P = 0° ga qo’ying.'),0):!okc()?(st('Jadvalda bunday ustun yo’q: φ = 0°, 30°, 45° yoki 60° bo’lsin.'),0):1;
+mdraw();chkTheory();render();labRender();drawPlot()}
+let tm;const put=()=>{DB[key(S.wt,S.phi,S.ana)]=Im},chk=()=>S.pol!==0?(st('Polyarizatorni θ<sub>P</sub> = 0° ga qöying.'),0):!okc()?(st('Jadvalda bunday ustun yöq: φ = 0°, 30°, 45° yoki 60° bölsin.'),0):1;
 $('#rec').onclick=()=>{if(!chk())return;if(S.ana%10)return st('α ni 10° ga karrali qiling.');put();st('Yozildi: α = '+S.ana+'°, J = '+Im.toFixed(1)+' μA');render();drawPlot()};
-$('#scan').onclick=()=>{if(!chk())return;clearInterval(tm);let a=-90;tm=setInterval(()=>{S.ana=a;upd();put();render();drawPlot();a+=10;if(a>90){clearInterval(tm);st('Ustun to’ldirildi.')}},90)};
-$('#all').onclick=()=>{clearInterval(tm);const sv={...S};[...C1,...C2].forEach(([w,p])=>AL.forEach(a=>{S.wt=w;S.phi=p;S.pol=0;S.ana=a;E=jones();Iv=inten(E,a);Im=meas();put()}));Object.assign(S,sv);upd();st('Barcha jadvallar to’ldirildi.')};
+$('#scan').onclick=()=>{if(!chk())return;clearInterval(tm);let a=-90;tm=setInterval(()=>{S.ana=a;upd();put();render();drawPlot();a+=10;if(a>90){clearInterval(tm);st('Ustun töldirildi.')}},90)};
+$('#all').onclick=()=>{clearInterval(tm);const sv={...S};[...C1,...C2].forEach(([w,p])=>AL.forEach(a=>{S.wt=w;S.phi=p;S.pol=0;S.ana=a;E=jones();Iv=inten(E,a);Im=meas();put()}));Object.assign(S,sv);upd();st('Barça jadvallar töldirildi.')};
 $('#clr').onclick=()=>{clearInterval(tm);for(const k in DB)delete DB[k];render();drawPlot();st('')};
 function tbl(C){return`<table><thead><tr><th>α, grad</th>${C.map(([w,p])=>`<th>${w==='n'?'—':'φ = '+p+'°'}</th>`).join('')}</tr></thead><tbody>`+AL.map(a=>`<tr${a===S.ana?' class="cur"':''}><td><b>${a}</b></td>`+C.map(([w,p])=>{const v=DB[key(w,p,a)];return`<td${a===S.ana&&w===S.wt&&(w==='n'||p===S.phi)?' class="cur"':''}>${v==null?'':v.toFixed(1)}</td>`}).join('')+'</tr>').join('')+'</tbody></table>'}
-function render(){$('#tbs').innerHTML=`<div><b>1-jadval</b> · λ/4 (— : plastinkasiz)<div class="tw">${tbl(C1)}</div></div><div><b>2-jadval</b> · λ/2<div class="tw">${tbl(C2)}</div></div>`}
+function render(){exr();$('#tbs').innerHTML=`<div><b>1-jadval</b> · λ/4 (— : plastinkasiz)<div class="tw">${tbl(C1)}</div></div><div><b>2-jadval</b> · λ/2<div class="tw">${tbl(C2)}</div></div>`}
 const gx=$('#plot').getContext('2d');let fig=3;
-const FG={3:[['n',0,'λ/4 plastinkasiz'],['q',0,'λ/4 plastinka bilan (φ = 0°)']],4:[0,30,45,60].map(p=>['q',p,'φ = '+p+'°']),5:[0,30,45].map(p=>['h',p,'φ = '+p+'°'])};
+const FG={3:[['n',0,'λ/4 plastinkasiz'],['q',0,'λ/4 plastinka bilan (φ = 0°)']],4:[0,30,45,60].map(p=>['q',p,'φ = '+p+'°']),5:[0,30,45,60].map(p=>['h',p,'φ = '+p+'°'])};
 $$('#figs button').forEach(b=>b.onclick=()=>{fig=+b.dataset.f;drawPlot()});
 function drawPlot(){const c=gx,W=640,L=50,R=16,T=50,B=260,X=a=>L+(W-L-R)*(a+90)/180,Y=i=>B-(B-T)*i/90,SC=[V('--fg'),'#e53935','#2e9e4f','#1e88e5'];c.clearRect(0,0,W,300);c.font='13px system-ui';
 $$('#figs button').forEach(b=>b.classList.toggle('on',+b.dataset.f===fig));
@@ -172,19 +209,43 @@ FG[fig].forEach(([w,p,l],j)=>{const col=SC[j],pts=AL.filter(a=>DB[key(w,p,a)]!=n
 c.strokeStyle=col;c.lineWidth=1.6;c.beginPath();pts.forEach((q,i)=>i?c.lineTo(...q):c.moveTo(...q));c.stroke();c.fillStyle=col;
 pts.forEach(q=>{c.beginPath();j%2?c.arc(q[0],q[1],3.6,0,7):c.rect(q[0]-3.3,q[1]-3.3,6.6,6.6);c.fill()});c.fillText((j%2?'● ':'■ ')+l,L+j*(fig===3?200:110),18)});
 ln(c,[X(S.ana),T],[X(S.ana),B],'#e55',1.2)}
-[['a) λ/4 plastinkasiz (3-rasm)','θ_P = 0°. Avto-to’ldiring: J ≈ 80·cos²α (Malus qonuni).',{pol:0,wt:'n',phi:45,ana:0},3],
-['b) λ/4, φ = 30° (4-rasm)','Ellips: J max ≈ 60 μA (α = 30°), min ≈ 20 μA (α = −60°).',{pol:0,wt:'q',phi:30,ana:0},4],
-['v) λ/4, φ = 45° (4-rasm)','Doiraviy nur: J ≈ 40 μA, α ga bog’liq emas.',{pol:0,wt:'q',phi:45,ana:0},4],
-['g) λ/2, φ = 30° (5-rasm)','Tekislik 2φ = 60° ga buriladi: max α = 60°, nol α = −30°.',{pol:0,wt:'h',phi:30,ana:0},5],
-['d) λ/2, φ = 45° (5-rasm)','Tekislik 90° ga buriladi: α = 90° da J max, α = 0° da nol.',{pol:0,wt:'h',phi:45,ana:90},5]].forEach(([a,b,s,f])=>{const x=document.createElement('button');x.className='exp';x.innerHTML=`${a}<small>${b}</small>`;x.onclick=()=>{clearInterval(tm);Object.assign(S,s);fig=f;upd()};$('#exps').appendChild(x)});
+/* ===== Laboratoriya işi ===== */
+const CND=[...C1,...C2],LAB={m:null,id:0,msg:''},cname=([w,p])=>w==='n'?'Plastinkasiz':(w==='q'?'λ/4':'λ/2')+' plastinka, φ = '+p+'°',
+miss=c=>AL.filter(a=>DB[key(c[0],c[1],a)]==null),cfg=c=>S.pol===0&&S.wt===c[0]&&(c[0]==='n'||S.phi===c[1]),nxt=()=>CND.findIndex(c=>miss(c).length),
+sleep=ms=>new Promise(r=>setTimeout(r,ms)),TOT=CND.length*AL.length,doneN=()=>TOT-CND.reduce((q,c)=>q+miss(c).length,0);
+const EXD={n:'Malus qonuni: J ≈ 80·cos²α (3-rasm).',q0:'γ = 0°, çiziqli nur: J ≈ 80·cos²α (3-rasm).',q30:'Ellips: Jmax ≈ 60 μA (α = 30°), Jmin ≈ 20 μA (α = −60°).',q45:'Doiraviy nur: J ≈ 40 μA, α ga boğliq emas.',q60:'Ellips: Jmax ≈ 60 μA (α = −30°), Jmin ≈ 20 μA (α = 60°).',
+h0:'Tekislik burilmaydi: J ≈ 80·cos²α.',h30:'Tekislik 2φ = 60° ga buriladi: max α = 60°, nol α = −30°.',h45:'Tekislik 90° ga buriladi: max α = 90°, nol α = 0°.',h60:'Tekislik 120° (≡ −60°) ga buriladi: max α = −60°, nol α = 30°.'};
+const EXS=CND.map(c=>{const x=document.createElement('button');x.className='exp';x.innerHTML=`${cname(c)} <span class="pg"></span><small>${EXD[c[0]+(c[0]==='n'?'':c[1])]}</small>`;
+x.onclick=()=>{if(LAB.m==='auto')labStop();S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=0;fig=c[0]==='n'||(c[0]==='q'&&!c[1])?3:c[0]==='q'?4:5;upd()};$('#exps').appendChild(x);return x.querySelector('.pg')});
+function exr(){CND.forEach((c,i)=>{const n=AL.length-miss(c).length,e=EXS[i];e.textContent=n+'/'+AL.length+(n===AL.length?' ✓':'');e.style.color=n===AL.length?'var(--gr)':'var(--mut)'})}
+function labRender(){const b=$('#lab'),l=$('#ll');if(!LAB.m){b.hidden=l.hidden=true;return}let h;
+if(LAB.m==='auto')h=LAB.msg;else{const i=nxt();if(i<0)return;const c=CND[i];h=`<b>${i+1}/9 · ${cname(c)}</b><br>`+(cfg(c)?`Analizatorni <b>α = ${miss(c)[0]}°</b> ga qöying (hozir ${S.ana}°). J özi yoziladi.`:`Sozlang: θ<sub>P</sub> = 0°, ${c[0]==='n'?'plastinka «Yöq»':cname(c)}. <button class="lset">Avto-sozlaş</button>`)}
+b.innerHTML=l.innerHTML=h+`<div class="gauge"><i style="width:${doneN()/TOT*100}%"></i></div><small>Yozildi: ${doneN()}/${TOT}</small>`;b.hidden=l.hidden=false}
+let ht=0;function labHook(){clearTimeout(ht);if(LAB.m==='man')ht=setTimeout(labTry,280)}
+function labTry(){if(LAB.m!=='man')return;const c=CND.find(cfg);if(!c||miss(c)[0]!==S.ana)return;DB[key(c[0],c[1],S.ana)]=Im;render();labRender();drawPlot();if(nxt()<0)labDone()}
+function labStop(){LAB.id++;LAB.m=null;clearTimeout(ht)}
+function showGraph(){if(!dr.classList.contains('open'))tog(dr,$('#bR'));$('#tabs button[data-t="g"]').click()}
+function labDone(){labStop();st('Laboratoriya işi tugadi: barça ustunlar töldirildi.');fig=3;labRender();showGraph()}
+async function labAuto(){labStop();const id=LAB.id;LAB.m='auto';for(const k in DB)delete DB[k];
+for(let i=0;i<CND.length;i++){const c=CND[i],hd=`<b>${i+1}/9 · ${cname(c)}</b><br>`;if(LAB.id!==id)return;S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];S.ana=-90;LAB.msg=hd+'Sozlanmoqda…';upd();await sleep(450);
+for(const a of AL){if(LAB.id!==id)return;S.ana=a;upd();DB[key(c[0],c[1],a)]=Im;LAB.msg=hd+`α = ${a}° → J = ${Im.toFixed(1)} μA`;render();labRender();drawPlot();await sleep(90)}}
+if(LAB.id===id)labDone()}
+$('#lm').onclick=()=>{labStop();for(const k in DB)delete DB[k];S.pol=0;S.wt='n';S.ana=0;upd();LAB.m='man';if(!dock.classList.contains('open'))tog(dock,$('#bL'));labRender()};
+$('#la').onclick=labAuto;$('#lx').onclick=()=>{labStop();st('Töxtatildi.');labRender()};
+document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('.lset')){const i=nxt();if(i<0)return;const c=CND[i];S.pol=0;S.wt=c[0];if(c[0]!=='n')S.phi=c[1];upd()}});
 /* kamera */
 const V3=THREE.Vector3,rc=new THREE.Raycaster(),mp=new THREE.Vector2();let dn,goal=null;
-const VW={persp:[[-170,290,760],[0,82,0]],yon:[[0,100,900],[0,82,0]],yuqori:[[0,1000,60],[0,82,0]],nur:[[-560,170,150],[60,90,0]]};
-$$('#views button').forEach(b=>b.onclick=()=>{$$('#views button').forEach(x=>x.classList.toggle('on',x===b));const[p,tg]=VW[b.dataset.v];goal={p:new V3(...p),t:new V3(...tg)}});
 const cvs=rd.domElement;cvs.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY];goal=null});cvs.addEventListener('wheel',()=>goal=null,{passive:true});
 cvs.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return;const r=cvs.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam);
 const h=rc.intersectObjects(pick,true)[0];if(h){let o=h.object;while(o&&!o.userData.f)o=o.parent;if(o){const w=new V3();o.getWorldPosition(w);goal={p:null,t:w}}}});
-/* kesim paneli: nurga qarab turgan kuzatuvchi, y yuqoriga, z chapga */
+/* tutqiçni tortib burç özgartiriş */
+const DISC={pol:dp,phi:dw,ana:da};let drag=null,pend=null;
+const ray=e=>{const r=cvs.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);rc.setFromCamera(mp,cam)},hitH=e=>{ray(e);return rc.intersectObjects(HIT,false)[0]};
+const angAt=e=>{ray(e);const o=rc.ray.origin,v=rc.ray.direction;if(Math.abs(v.x)<1e-3)return null;const t=(drag.x-o.x)/v.x;if(t<0)return null;let a=Math.atan2(o.z+t*v.z,o.y+t*v.y-Y0)/D;a=a>90?90:a<-90?-90:a;if(LAB.m==='man'&&drag.k==='ana')a=Math.round(a/10)*10;return Math.round(a)||0};
+view.addEventListener('pointerdown',e=>{if(e.button>0)return;const h=hitH(e);if(!h)return;const k=h.object.userData.k;drag={k,x:DISC[k].g.position.x};dn=null;goal=null;ctl.enabled=false;DISC[k].hm.emissive.setHex(0x9a7a00);cvs.style.cursor='grabbing';e.preventDefault();e.stopPropagation()},true);
+addEventListener('pointermove',e=>{if(drag){const a=angAt(e);if(a!=null&&a!==S[drag.k])pend=[drag.k,a]}else if(e.pointerType==='mouse'&&e.target===cvs)cvs.style.cursor=hitH(e)?'grab':''});
+const endDrag=()=>{if(!drag)return;DISC[drag.k].hm.emissive.setHex(0x665500);drag=null;ctl.enabled=true;cvs.style.cursor=''};addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+/* kesim paneli: nurga qarab turgan kuzatuvçi, y yuqoriga, z çapga */
 const XC=$$('#xs canvas');
 function ell(c,Ey,Ez,ax){const g=c.getContext('2d'),W=c.width,o=W/2,s=o*.8,P=(y,z)=>[o-z*s,o-y*s];g.clearRect(0,0,W,W);
 ln(g,[8,o],[W-8,o],V('--line'),1.5);ln(g,[o,8],[o,W-8],V('--line'),1.5);g.beginPath();g.arc(o,o,s,0,7);g.strokeStyle=V('--line');g.lineWidth=1.5;g.stroke();
@@ -193,7 +254,7 @@ if(ax!=null){const a=ax*D;ln(g,P(-Math.cos(a),-Math.sin(a)),P(Math.cos(a),Math.s
 g.beginPath();for(let i=0;i<=72;i++){const th=i*5*D,p=P(wv(Ey,th),wv(Ez,th));i?g.lineTo(...p):g.moveTo(...p)}g.strokeStyle=V('--acc');g.lineWidth=4;g.stroke();
 const th=-OM*t,p=P(wv(Ey,th),wv(Ez,th));ln(g,[o,o],p,'#ff5252',3);g.fillStyle='#ff5252';g.beginPath();g.arc(p[0],p[1],7,0,7);g.fill()}
 let last=performance.now();
-function frame(n){requestAnimationFrame(frame);if(!S.pause)t+=Math.min(.05,(n-last)/1000);last=n;
+function frame(n){requestAnimationFrame(frame);if(pend){S[pend[0]]=pend[1];pend=null;upd()}if(!S.pause)t+=Math.min(.05,(n-last)/1000);last=n;
 const pk=S.pol*D,aa=S.ana*D,ca=Math.cos(aa),sa=Math.sin(aa),pc=C(E[0].re*ca+E[1].re*sa,E[0].im*ca+E[1].im*sa);
 nat.forEach((w,i)=>{const b=i*Math.PI/4;w.upd(th=>[AMP*Math.sin(th)*Math.cos(b),AMP*Math.sin(th)*Math.sin(b)])});
 lin.upd(th=>[AMP*Math.sin(th)*Math.cos(pk),AMP*Math.sin(th)*Math.sin(pk)]);
